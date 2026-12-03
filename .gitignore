@@ -1,0 +1,15 @@
+*.pdf
+*.bbdoc
+*.hpkg
+*.o
+*.so
+&
+
+.env
+*.key
+*_key
+*.pem
+node_modules/
+build/
+objects.*/
+*.log
