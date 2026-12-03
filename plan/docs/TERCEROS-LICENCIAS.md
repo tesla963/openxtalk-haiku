@@ -5,8 +5,9 @@
 - **Base legal del proyecto (raíz de `openxtalk-haiku-base`, verificado con `git ls-tree main` y `git ls-tree haiku-server-port`):**
   - `./LICENSE` (**GPLv3**)
   - `./LICENSE-EXCEPTION.md` (excepción adicional de LiveCode Ltd que cubre **solo** Microsoft ATL y OpenSSL)
-  - `./NOTICE-OF-MODIFICATIONS.md` (33 líneas, raíz del repo; *nota: no existe dentro de `plan/` ni en clones antiguos sin sincronizar*)
-  - `./THIRD-PARTY-NOTICES.md` (1.001 líneas, raíz del repo; *nota: inventario heredado de `SethMorrowSoftware/OpenXTalk-Beyond` para Windows/macOS/Linux, no cubre Haiku*)
+  - `./NOTICE` *(creado en rama `licencias/gentle`, 18.399 B — consolida todos los avisos BSD/MIT/IJG/libpng/zlib/Bullet/Qt3D y la oferta de código fuente GPLv3 §6)*
+  - `./NOTICE-OF-MODIFICATIONS.md` (33 líneas, raíz del repo; *nota: existe en `main` y `haiku-server-port` de `openxtalk-haiku-base`, pero NO existe dentro de `plan/` ni en el clon viejo de la VM*)
+  - `./THIRD-PARTY-NOTICES.md` (1.001 líneas, raíz del repo; *nota: existe en `main` y `haiku-server-port` de `openxtalk-haiku-base` como inventario heredado para Windows/macOS/Linux; NO cubre Haiku*)
 - **Regla de auditoría:** cada fila incluye ruta exacta y cita literal o estado `no determinado`. No se adorna ningún hueco.
 
 ---
@@ -24,7 +25,7 @@
 | 3 | `thirdparty/libcef` | `156.0.26` (`include/cef_version.h`) | BSD 3-Clause | `thirdparty/libcef/LICENSE.txt` (*«Copyright (c) 2008-2020 Marshall A. Greenblatt. Portions Copyright (c) 2006-2009 Google Inc.»*) | **No** en Haiku | Solo en fuente |
 | 4 | `thirdparty/libcurl` | `8.22.0` (`include/curl/curlver.h`) | curl (MIT/X-style) | `thirdparty/libcurl/COPYING` (*«Copyright (c) 1996 - 2026, Daniel Stenberg...»*) | Sí (o sistema) | Solo en fuente |
 | 5 | `thirdparty/libexpat` | `2.10.0` (`expat_config.h`) | MIT | `thirdparty/libexpat/NOTICE` (*«Copyright (c) 1998-2000 Thai Open Source Software Center Ltd... 2001-2025 Expat maintainers»*) | **No** (Android) | Solo en fuente |
-| 6 | `thirdparty/libffi` | `3.2.1` (`include_win64/fficonfig.h`, git `ee718066`) | MIT | **Sin archivo `LICENSE` propio.** Aviso parcial en cabeceras `thirdparty/libffi/include_win64/ffi.h` (*«libffi 3.2.1 - Copyright (c) 2011, 2014 Anthony Green ... Red Hat»*) | Sí (`libfoundation`/LCB) | Solo en fuente (**falta texto MIT completo**) |
+| 6 | `thirdparty/libffi` | `3.2.1` (`include_win64/fficonfig.h`, git `ee718066`) | MIT | **`thirdparty/libffi/LICENSE` creado en A2** (1.152 B, extraído verbatim de `thirdparty/libffi/include_win64/ffi.h`) + incluido en `./NOTICE` | Sí (`libfoundation`/LCB) | En `./NOTICE` (listo para `.hpkg`) |
 | 7 | `thirdparty/libfreetype` | `2.14.3` (`ORIGIN`, `THIRD-PARTY-NOTICES.md`) | FTL (BSD-like) o GPLv2 | `thirdparty/libfreetype/docs/LICENSE.TXT` (*«FREETYPE LICENSES ... FTL / GPLv2»*) | Opcional | Solo en fuente |
 | 8 | `thirdparty/libgif` | `6.1.3` (`ORIGIN.txt`, `THIRD-PARTY-NOTICES.md`) | MIT | `thirdparty/libgif/docs/COPYING` (*«= MIT LICENSE / Permission is hereby granted, free of charge...»*) | Sí (`libgraphics`) | Solo en fuente |
 | 9 | `thirdparty/libharfbuzz` | `0.9.28` (`src/hb-version.h`) | Old MIT | **Sin archivo `COPYING` propio.** Texto completo en cabeceras/fuentes, ej. `thirdparty/libharfbuzz/src/hb-blob.cc` (*«Copyright © 2009 Red Hat, Inc. ... Permission is hereby granted, without written agreement...»*) | **No** en Haiku | Solo en fuente |
@@ -35,7 +36,7 @@
 | 14 | `thirdparty/libpcre` | `8.45` (`THIRD-PARTY-NOTICES.md`) | BSD 3-Clause | `thirdparty/libpcre/docs/LICENCE` (referenciada por `COPYING`) | Sí (`engine`) | Solo en fuente |
 | 15 | `thirdparty/libpng` | `1.6.59` (`include/png.h`) | libpng License v2 | `thirdparty/libpng/docs/LICENSE` (*«PNG Reference Library License version 2 / Copyright (c) 1995-2026»*) | Sí (`libgraphics`) | Solo en fuente |
 | 16 | `thirdparty/libpq` | `17.12` (`src/include/pg_config.h`) | PostgreSQL License (MIT/BSD-like) | `thirdparty/libpq/COPYRIGHT` (*«Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group»*) | Solo driver `dbpostgresql` | Solo en fuente |
-| 17 | `thirdparty/libskia` | rev `20471894eaa441193d5ae8f2395e8244c91c55af` (`git-revision.txt`) | BSD 3-Clause | **Sin archivo `LICENSE` propio.** Las cabeceras (`include/svg/SkSVGCanvas.h`) citan *«Copyright 2015 Google Inc. Use of this source code is governed by a BSD-style license that can be found in the LICENSE file»*, pero **ese archivo no existe en `thirdparty/libskia/`**. | **Sí** (actualmente en `server-community`; sale en F2) | Solo en fuente (**falta `LICENSE` BSD-3**) |
+| 17 | `thirdparty/libskia` | rev `20471894eaa441193d5ae8f2395e8244c91c55af` (`git-revision.txt`) | BSD 3-Clause | **`thirdparty/libskia/LICENSE` creado en A2** (1.475 B, BSD-3-Clause extraído verbatim de `ide/Open Source Licenses.txt`) + incluido en `./NOTICE` | **Sí** (actualmente en `server-community`; sale en F2) | En `./NOTICE` (listo para `.hpkg`) |
 | 18 | `thirdparty/libsqlite` | SQLite `3.54.1` (`include/sqlite3.h`) + `sqlitedataset 0.1.0` | Public Domain (SQLite) + MIT (`sqlitedataset`) | `thirdparty/libsqlite/include/sqlite3.h` (Public Domain) + `thirdparty/libsqlite/docs/LICENSE` (*«Copyright (c) 2002, Leo Seib, Hannover»*, MIT) | Solo driver `dbsqlite` | Solo en fuente |
 | 19 | `thirdparty/libxml` | `2.15.4` (`include/libxml/xmlversion.h`) | MIT | `thirdparty/libxml/docs/COPYING` (*«Copyright (C) 1998-2012 Daniel Veillard»*) | Sí (`revXML`) | Solo en fuente |
 | 20 | `thirdparty/libxslt` | `1.1.45` (`include/libxslt/xsltconfig.h`) | MIT | `thirdparty/libxslt/docs/COPYING` (*«Copyright (C) 2001-2002 Daniel Veillard»*) | Sí (`revXML`) | Solo en fuente |
@@ -70,14 +71,15 @@
 
 ## 2. Componentes SIN aviso verificable (sin adornos)
 
-1. **`thirdparty/libskia/` (CRÍTICO mientras siga enlazado antes de F2):** las cabeceras remiten a un archivo `LICENSE` que **no existe** en `thirdparty/libskia/`. Hay que incorporar el texto íntegro BSD-3-Clause de Skia en `NOTICE` (y/o en `thirdparty/libskia/LICENSE`) antes de distribuir cualquier binario que enlace `libskia.a`.
-2. **`thirdparty/libffi/` (MEDIO):** no tiene archivo `LICENSE` propio; las cabeceras solo traen líneas de copyright sin el texto completo de permiso MIT exigido al redistribuir binarios. Debe incluirse el texto MIT de `libffi` en `NOTICE`.
-3. **`thirdparty/tools/perfect.c` (BAJO, solo build-time):** no tiene licencia en el archivo (solo URL de Bob Jenkins). No entra en el binario.
-4. **`toolchain/gentle/` — GENTLE 97 Campus Edition (CRÍTICO para distribución y compatibilidad GPLv3, *ampliado con verificación de Lisa*):**
+1. **`thirdparty/libskia/` (RESUELTO en A2, y se retira en F2):** se añadió `thirdparty/libskia/LICENSE` (BSD-3-Clause, 1.475 B) y se incluyó en `./NOTICE`.
+2. **`thirdparty/libffi/` (RESUELTO en A2):** se añadió `thirdparty/libffi/LICENSE` (MIT completo, 1.152 B) y se incluyó en `./NOTICE`.
+3. **`thirdparty/tools/perfect.c` (BAJO, solo build-time):** no tiene licencia en el archivo (solo URL de Bob Jenkins). Excluido del `.hpkg` (`plan/docs/HPKG-EXCLUSIONES-LICENCIAS.md`).
+4. **`toolchain/gentle/` — GENTLE 97 Campus Edition (CRÍTICO para publicación del árbol, *corregido con verificación de Lisa*):**
    `toolchain/gentle/LICENSE` contiene **dos secciones** con restricciones severas:
    - **Sección 1 (GENTLE 97 Campus Edition):** uso gratuito **solo personal, educativo o en proyectos no comerciales**; exige explícitamente *«Commercial usage of any kind requires a special license from Metarga GmbH»* y prohíbe la redistribución: *«You may not redistribute GENTLE 97»*.
    - **Sección 2 (Software generado con GENTLE):** el código generado y su runtime (`grts`) se licencian bajo **GNU GPL versión 2** (texto GPLv2 adjunto en el mismo archivo).
-   - **Consecuencia más grave:** el parser/generador (`cyfront`/`cylex`/`cyyacc` y el código generado por GENTLE en `lc-compile`) queda bajo **GPLv2**; **GPLv2-only es incompatible con GPLv3**. Aunque upstream LiveCode lleve años distribuyéndolo así, eso **no lo hace legalmente limpio para un producto comercial**. No basta con excluir `lc-compile`/`gentle`/`reflex` del `.hpkg`: hay que revisar y resolver la compatibilidad GPLv2 vs GPLv3 de todo código generado por GENTLE que participe en el árbol o en la distribución.
+   - **Alcance exacto verificado (corrección sobre v1):** GENTLE **NO toca el motor (`engine/src`) ni la GUI nativa (`ide-haiku/`)**. El parser de scripts del motor es manual (`lextable.cpp`, `menuparse.cpp`, `parsedef.h`). GENTLE se usa únicamente en `toolchain/lc-compile/` (8.467 lín. `.g` que generan `syntax-gen.c` y las fases de compilación de LiveCode Builder) y en `toolchain/lc-compile-ffi-java/` (3.642 lín. `.g`, solo Android/Java).
+   - **Plan de solución:** excluido de todo `.hpkg` (`HPKG-EXCLUSIONES-LICENCIAS.md`) y planificada su sustitución por **Bison 3.8.2 + Flex 2.6.4 + C++17 (GPLv3)** en `plan/docs/PLAN-SUSTITUCION-GENTLE.md`.
 5. **Restos en `ide/` de OpenXTalk Lite (NO afectan a Haiku si no empaquetamos `ide/`):** `community.ferruslogic.plugin.devguides` (sin licencia), `com.livecode.widget.calendar` y `piechart` (sin autor ni licencia), `neville-segments.mp4` (sin autor ni licencia), `ide/Documentation/linked_files/` (sin términos), `fontawesome.ttf`/`lcideicons.ttf` (sin aviso), `community.openxtalk.plugin.oxtlite` (cláusula adicional anti-LiveCode incompatible con GPLv3 §7). **Solución limpia:** el paquete `.hpkg` de Haiku **excluye `ide/` por completo** y usa únicamente `ide-haiku/` (GPLv3 propio).
 
 ---
@@ -147,18 +149,18 @@ Se añade en `plan/docs/PROTOCOLO-REPOSITORIO.md` §4:
 
 ---
 
-## 5. Veredicto final de distribución
+## 5. Clasificación de sustituciones (del expediente §3) y veredicto
 
-**Veredicto: NO todavía en el estado exacto de hoy; SÍ con 4 acciones concretas y pequeñas (< 2 horas).**
+| Categoría | Componentes | Acción definitiva |
+|---|---|---|
+| **Sustituir (bloqueantes)** | `GENTLE + reflex` (`lc-compile`), `libskia` | Sustituir GENTLE por **Bison 3.8.2 + Flex 2.6.4 + C++17** (`PLAN-SUSTITUCION-GENTLE.md`, ~5 semanas); `libskia` se retira en **F2** por widgets nativos de Haiku. |
+| **No sustituir (solo aviso en `NOTICE`)** | `libffi`, `libcurl`, `libjpeg` (con mención IJG), `libpng`, `libgif`, `libz`, `libzip`, `libpcre`, `bsdiff`, `RHash SHA-2/3`, `libxml`, `libxslt`, `Bullet 3.17`, `Qt6/Qt3D` | Licencias permisivas o LGPLv3/GPLv3 compatibles; ya incorporadas en `./NOTICE`. |
+| **Opcionales / excluidos del `.hpkg`** | `libpq`/`libmysql`/`libsqlite`/`libiodbc` (solo si se usan), `libcairo` (dinámico), `libcef` (no existe en Haiku), `gnuplot` (solo proceso CLI externo), `ide/` (OpenXTalk Lite), `toolchain/gentle`/`reflex`/`lc-compile` | Reglas cerradas en `plan/docs/HPKG-EXCLUSIONES-LICENCIAS.md`. |
 
-Con el árbol actual (`haiku-server-port`, `53a923d3`), **todavía NO se cumple al 100 % GPLv3 + MIT/BSD al distribuir un binario `server-community` o `.hpkg` de Haiku**, por estas 4 carencias exactas:
+### Veredicto actualizado tras ejecutar A1–A4
 
-1. **Falta generar y empaquetar el archivo `NOTICE`** en la raíz y dentro del `.hpkg` con los textos completos de las licencias BSD/MIT/IJG/libpng/zlib de las librerías enlazadas estáticamente (hoy no viaja ningún aviso con `server-community`).
-2. **Falta el texto BSD-3-Clause de `thirdparty/libskia`** (y el texto MIT completo de `thirdparty/libffi`) dentro del árbol/NOTICE mientras `libskia` siga enlazada (antes de eliminar Skia en F2).
-3. **Excluir explícitamente `ide/` (OpenXTalk Lite) y `toolchain/gentle` / `lc-compile`** del empaquetado `.hpkg` de Haiku, para no heredar archivos sin licencia ni la cláusula no comercial / GPLv2 de GENTLE.
-4. **Incluir `LICENSE` (GPLv3), `LICENSE-EXCEPTION.md` y `NOTICE-OF-MODIFICATIONS.md`** en el paquete `.hpkg` junto con la oferta de código fuente correspondiente (GPLv3 §6).
-
-Cumplidos esos 4 puntos —y resuelta la decisión sobre GENTLE (§6)—, la distribución binaria en Haiku OS (motor + `ide-haiku/` + Bullet 3.17 + Qt3D aislado + Python/gnuplot como procesos externos) **SÍ cumple GPLv3 + MIT/BSD/zlib/LGPLv3 limpiamente**.
+- **Para distribuir binarios / `.hpkg` de Haiku (motor + `ide-haiku/`):** **LISTO** en cuanto el script de empaquetado `.hpkg` copie `./LICENSE`, `./LICENSE-EXCEPTION.md`, `./NOTICE`, `./NOTICE-OF-MODIFICATIONS.md` y aplique `plan/docs/HPKG-EXCLUSIONES-LICENCIAS.md` (A1–A4 ya están ejecutados en el árbol).
+- **Para hacer PÚBLICO el repositorio completo sin ninguna licencia en duda:** falta completar `PLAN-SUSTITUCION-GENTLE.md` (S0–S5, ~5 semanas) y retirar de la rama pública `toolchain/gentle/`, los ítems sin licencia de `ide/` y `thirdparty/tools/perfect.c`.
 
 ---
 
