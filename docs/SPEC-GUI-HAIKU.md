@@ -1,3 +1,6 @@
+> [!NOTE]
+> **SUPERADO (2026-12-03):** reemplazado por `docs/gui/18-PLAN-IMPLEMENTACION-BUILDBOX-EN-OXT-B.md`, `docs/gui/19-EXPECTATIVAS-PRODUCTO-Y-PYTHON.md` y `docs/gui/MVP-BASE-MINIMA.md` (v2). Se conserva por historial.
+
 # SPEC (borrador) — FASE 2: OpenXTalk-Beyond con ventanas nativas en Haiku
 
 **Estado:** borrador, NO enviado. Se activa cuando `server-community` compile y pase `put 6*7` → `42`.

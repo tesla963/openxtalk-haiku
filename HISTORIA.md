@@ -93,7 +93,7 @@ prueba:  <?lc put 6*7 ?>   →   42   (EXIT=0)
 
 | Documento | Qué fija |
 |---|---|
-| `MVP-BASE-MINIMA.md` | 14 funciones, 10 exclusiones, 4 zonas, 7 criterios de aceptación, 9,5 días |
+| `MVP-BASE-MINIMA.md` | **v2:** 16 funciones, 10 exclusiones, 4 zonas (`BGroupView`+`BButton`, sin `BToolBar`), mapa completo de atajos 100 % teclado, autoguardado 60 s, 2 proyectos `.oxp`, 9 criterios (`MVP-1..MVP-9`), 10,5 días |
 | `MANUAL-FUNCIONALIDAD-GUI-OXT-HAIKU.md` | catálogo completo de lo que hará el IDE, con widget y fase por función |
 | `CONTRATOS-IDE-MOTOR.md` | B1 motor↔IDE (`oxt_ide_bridge.h`), B2 worker 3D, B3 Python, B4 esquema `.oxp` |
 | `ARQUITECTURA-PLUGINS.md` | manifiesto, permisos, puntos de extensión, aislamiento, impacto en el MVP |

@@ -1,3 +1,6 @@
+> [!NOTE]
+> **SUPERADO (2026-12-03):** reemplazado por `docs/gui/MVP-BASE-MINIMA.md` (v2). Se conserva por historial.
+
 # 20 · Plan de trabajo completo y detallado — todo en Haiku, sin Mac
 
 > **BORRADOR DE LISA — no es la versión final.** Por reparto de trabajo, la propuesta definitiva la escribe Antigravity

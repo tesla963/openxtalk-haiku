@@ -1,3 +1,6 @@
+> [!NOTE]
+> **SUPERADO (2026-12-03):** reemplazado por `docs/gui/13-PIVOTE-NATIVO.md`. Se conserva por historial.
+
 # DECISIÓN DE RENDERIZADO — «quitar Skia y verse como Haiku» (jorge, 2026-12-02)
 
 **Lo que pidió jorge:** romper compatibilidad con macOS/Windows/Linux, olvidar móviles, **eliminar Skia** y

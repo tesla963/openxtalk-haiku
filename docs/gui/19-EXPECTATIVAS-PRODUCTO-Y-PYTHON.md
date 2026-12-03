@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **VIGENTE PARCIAL (2026-12-03):** sus requisitos **R1–R16** siguen mandando; el resto del documento es contexto histórico de diseño.
+
 # 19 · Expectativas del producto y arquitectura Python — plan consolidado de Lisa
 
 > **BORRADOR DE LISA — no es la versión final.** Por reparto de trabajo, la propuesta definitiva la escribe Antigravity

@@ -57,5 +57,13 @@
 | `20-PLAN-TRABAJO-HAIKU-ONLY.md` | **plan de trabajo completo**: inventario verificado en HaikuPorts, fases F0a–F5 con tareas, archivos, pruebas y días; calendario de 6 semanas |
 | `PLAN-GUI-V2-ANTIGRAVITY.md` | plan de GUI de Antigravity: 8 pasos, 7 zonas nativas, ~32 días |
 | `mockup-ide-oxt-haiku.html` | **mockup visual** del IDE (7 zonas, visor 3D, timeline, consola de telemetría) |
-| `SPEC-GUI-HAIKU.md` | borrador previo de Lisa (punto de partida, no verdad revelada) |
+| `SPEC-GUI-HAIKU.md` | borrador previo de Lisa (**SUPERADO** por 18 + 19 + MVP v2) |
 | `material/` | `yab-Commands` (819 líneas), `YabWindow.cpp` (361), `GUI-World.yab` (444) |
+
+## Estado de vigencia de los documentos (2026-12-03)
+
+| Estado | Documentos | Nota |
+|---|---|---|
+| **VIGENTE** | `13-PIVOTE-NATIVO.md`, `14-3D-Y-RENDERIZADO.md`, `15-QT3D-EN-HAIKU.md`, `16-3D-AVANCE-INVESTIGACION.md`, `18-PLAN-IMPLEMENTACION-BUILDBOX-EN-OXT-B.md`, `23-LECCIONES-VERIFICADAS.md`, `MANUAL-FUNCIONALIDAD-GUI-OXT-HAIKU.md`, `CONTRATOS-IDE-MOTOR.md`, `ARQUITECTURA-PLUGINS.md`, `GENIO-ENTORNO.md`, `MVP-BASE-MINIMA.md` (v2) | Fuente de verdad activa para diseñar y construir. |
+| **VIGENTE PARCIAL** | `19-EXPECTATIVAS-PRODUCTO-Y-PYTHON.md` (sus requisitos R1–R16 siguen mandando; el resto es contexto), `21-PLANOS-ANTES-DE-CODIFICAR.md` (la lista de decisiones abiertas sigue viva) | Consultar solo las secciones vigentes indicadas. |
+| **SUPERADO** | `12-DECISION-RENDERIZADO.md` (por `13`), `docs/SPEC-GUI-HAIKU.md` (por `18` + `19` + `MVP v2`), `PLAN-ANTIGRAVITY.md` (por `PLAN-GUI-V2-ANTIGRAVITY.md`), `CRITICA-PLAN-BUILDBOX-ANTIGRAVITY.md` (por `OPINION-PLAN-BUILDBOX-ANTIGRAVITY.md`), `20-PLAN-TRABAJO-HAIKU-ONLY.md` (por `MVP-BASE-MINIMA.md` v2) | Conservados solo por historial; llevan aviso `SUPERADO` en la cabecera. |

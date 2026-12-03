@@ -1,3 +1,6 @@
+> [!NOTE]
+> **SUPERADO (2026-12-03):** reemplazado por `docs/gui/PLAN-GUI-V2-ANTIGRAVITY.md`. Se conserva por historial.
+
 # PLAN PROPUESTO — Interfaz gráfica nativa de OpenXTalk-Beyond en Haiku OS x86_64 (Antigravity, P1 a ciegas)
 
 > **Estado:** Propuesta sellada (ronda P1 a ciegas, 2026-12-02). Extiende `03-PLANTILLA-PROPUESTA.md`. Alcance estricto: **solo edición Haiku (`haiku-only`)**, sin GTK, sin X11, sin código de otras plataformas compilado, y compartiendo el 100 % de la capa gráfica entre modo **IDE** (`kernel-development`) y modo **player** (`kernel-standalone`). Licencia de todo código nuevo: **GPLv3**.

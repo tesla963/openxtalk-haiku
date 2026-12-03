@@ -1,3 +1,6 @@
+> [!NOTE]
+> **SUPERADO (2026-12-03):** reemplazado por `docs/gui/OPINION-PLAN-BUILDBOX-ANTIGRAVITY.md`. Se conserva por historial.
+
 # Crítica al plan consolidado (`18-PLAN-IMPLEMENTACION-BUILDBOX-EN-OXT-B.md`) — Antigravity — 2026-12-02
 
 > **Enfoque:** crítica técnica directa sobre `gui/18-PLAN-IMPLEMENTACION-BUILDBOX-EN-OXT-B.md`, respetando íntegro el alcance decidido por Jorge (`17-BRIEF §0` y `Anexo A`: paridad funcional con Buildbox 3 + Bullet 3.17 dentro del motor, sin exportación multiplataforma). No se recorta alcance; se señalan roturas reales, contradicciones internas y huecos con evidencia.

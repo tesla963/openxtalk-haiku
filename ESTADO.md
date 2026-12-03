@@ -21,7 +21,7 @@
 | Hecho | Consecuencia |
 |---|---|
 | La VM emula x86 sobre ARM (~31× más lenta, sin GPU) | **Ningún FPS de la VM vale**. Sirve para corrección, no para rendimiento |
-| El render de Qt3D no entregó ni un cuadro en la VM | Falta saber si es contexto GL o lentitud: se mide en hardware real |
+| El render de Qt3D no entregó ni un cuadro en la VM | Falta saber si es contexto GL o lentitud: la ThinkPad P53 con Haiku nativo es la única fuente válida de FPS (su puesta a punto la gestiona jorge en su propia sesión, no forma parte de este plan) |
 | Bullet de HaikuPorts está en doble precisión pero su `pkg-config` no lo dice | **Todo build debe usar `-DBT_USE_DOUBLE_PRECISION`** o falla el enlace |
 | La deriva de energía con `dt=5 ms` es 2,45 % | Para clase, usar `dt=1 ms` (0,49 %) y mostrar el método en pantalla |
 | El árbol del proyecto son 2,8 GB / 1.740 objetos | En Genio se abre **solo** la carpeta del IDE, no el build |
@@ -48,4 +48,4 @@ Exportar a Android/iOS/Web/tiendas · portar cocos2d-x · integrar el SDK de FBX
 
 1. Meter el **backend gráfico del motor** en el alcance y en el MVP.
 2. Ordenar a Antigravity la primera pieza de código: **módulo de física dentro del motor** (ya tiene las condiciones medidas) o **backend gráfico** (la pieza que define el producto).
-3. Medir en hardware real las tres cifras que faltan: FPS de Qt3D, FPS base del sistema, coste del volcado con escenas grandes.
+3. Medir en la ThinkPad P53 con Haiku nativo las tres cifras que faltan: FPS de Qt3D, FPS base del sistema, coste del volcado con escenas grandes (su puesta a punto la gestiona jorge en su propia sesión, no forma parte de este plan).

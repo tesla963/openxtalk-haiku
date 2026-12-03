@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **VIGENTE PARCIAL (2026-12-03):** la lista de decisiones abiertas sigue viva; los entregables resultantes están en `MVP-BASE-MINIMA.md` (v2), `CONTRATOS-IDE-MOTOR.md`, `GENIO-ENTORNO.md` y `ARQUITECTURA-PLUGINS.md`.
+
 # 21 · Planos antes de codificar — lo que falta cerrar
 
 > **BORRADOR DE LISA — no es la versión final.** Por reparto de trabajo, la propuesta definitiva la escribe Antigravity
