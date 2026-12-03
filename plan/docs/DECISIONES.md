@@ -23,6 +23,10 @@
 | **D12** | 2026-12-03 | jorge | **Plugins de terceros (R16)** incluidos en los planos del edificio (Python + Temas en v1, Add-ons C++ `.so` en v1.1, LCB en v2). | `plan/docs/gui/ARQUITECTURA-PLUGINS.md` |
 | **D13** | 2026-12-03 | jorge | **Repositorio único privado:** `tesla963/openxtalk-haiku-base` (`main` = árbol GUI moderna `mac-*.mm`, `haiku-server-port` = port `53a923d3`, `plan/` = planos, `upstream` = `SethMorrowSoftware/OpenXTalk-Beyond`). El repo viejo `openxtalk-haiku` queda archivado. | `EMPEZAR-AQUI.md`, `plan/docs/PROTOCOLO-REPOSITORIO.md` |
 | **D14** | 2026-12-03 | jorge | **Reparto de trabajo:** Antigravity propone e implementa; Lisa verifica en máquina, aporta y mantiene el plan. Trabajamos sin esperar a Claude. | `plan/AGENTES.md` |
+| **D15** | 2026-12-03 | jorge | **Backend gráfico `MCPlatform*` entra al MVP (Opción A):** criterio innegociable B2 = programa xTalk de 2 líneas que abre una ventana real de Haiku y escribe «hola». | `plan/docs/EXPEDIENTE-BACKEND-GRAFICO.md`, `BACKEND-GRAFICO-HAIKU.md` |
+| **D16** | 2026-12-03 | jorge | **Sustitución de GENTLE:** eliminar GENTLE 97 (no comercial / GPLv2) reemplazándolo en `lc-compile` por **GNU Bison 3.8.2 + Flex 2.6.4 + C++17 (GPLv3)** (previa prueba de 1 día). | `plan/docs/EXPEDIENTE-LICENCIAS.md`, `PLAN-SUSTITUCION-GENTLE.md` |
+| **D17** | 2026-12-03 | jorge | **Editor de escenas externo en Blender:** no se construye editor de escenas propio (caen Timeline, NodeGraph e Inspector 3D completo). Flujo `Blender → glTF + sidecar .oxp → Haiku`. | `plan/docs/PIPELINE-BLENDER-OXP.md` |
+| **D18** | 2026-12-03 | jorge | **Dos niveles de plugins aprobados:** (a) plugin de terceros aislado con permisos; (b) módulo de primera parte de confianza compartiendo la misma API pública. | `plan/docs/gui/ARQUITECTURA-PLUGINS.md` |
 
 ---
 

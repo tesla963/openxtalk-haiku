@@ -1,8 +1,21 @@
 # Arquitectura de Plugins de Terceros para OpenXTalk-Beyond en Haiku OS (R16)
 
-- **Fecha:** 2026-12-03 · **Autor:** Antigravity (requisito R16 de Jorge)
-- **Propósito:** incorporar en los planos del edificio la capacidad de extender OpenXTalk-Beyond mediante **plugins de terceros** (como Hermes Desktop, Obsidian y Brave), sin comprometer la estabilidad del núcleo ni reescribir el MVP cuando se activen.
-- **Relación con otros planos:** extiende `gui/CONTRATOS-IDE-MOTOR.md` (B1–B4) y `gui/MVP-BASE-MINIMA.md` (v2).
+- **Fecha:** 2026-12-03 · **Autor:** Antigravity (requisito R16 de Jorge; actualizado con los 2 niveles aprobados)
+- **Propósito:** incorporar en los planos del edificio la capacidad de extender OpenXTalk-Beyond mediante **plugins** (como Hermes Desktop, Obsidian y Brave), sin comprometer la estabilidad del núcleo ni reescribir el MVP cuando se activen.
+- **Relación con otros planos:** extiende `plan/docs/gui/CONTRATOS-IDE-MOTOR.md` (B1–B4), `plan/docs/gui/MVP-BASE-MINIMA.md` (v2) y `plan/docs/PIPELINE-BLENDER-OXP.md`.
+
+---
+
+## 0. Dos niveles de extensibilidad aprobados por jorge (2026-12-03)
+
+Todo lo que extiende `OxtIDE` se clasifica en **dos niveles**, compartiendo **la misma API pública** (`OxtCommandRegistry`, `OxtSlotRegistry`, `B1`), pero con distinto modelo de confianza y aislamiento:
+
+| Nivel | Confianza y empaquetado | Aislamiento y permisos | Ejemplos |
+|---|---|---|---|
+| **(a) Plugin de terceros** | Instalado por el usuario (`add-ons/OXT/` o `.oxtplugin`); **no confiable por defecto**. | **Aislado** (subproceso Python `pgid` o cuarentena tras fallos), manifiesto obligatorio y **permisos declarativos revocables** (`proyecto:*`, `red`, `procesos:*`, `autoarranque`). | Sensores de laboratorio, importadores/exportadores de formatos, filtros de video, temas de alto contraste, herramientas CLI para Hermes. |
+| **(b) Módulo de primera parte** | **De confianza**, empaquetado y probado junto con el producto (`ide-haiku/modules/`, GPLv3). | Usa **la misma API pública** (`OxtCommandRegistry`, `OxtSlotRegistry`, `B1`) para mantener el núcleo limpio y desacoplado, sin exigir diálogos de permiso al usuario. | Importador `.oxp`/Blender, visor de telemetría/gráficas, módulo de laboratorio físico, espacio de video (`G7`). |
+
+*(Nota: el editor de escenas 3D **NO** es ni plugin ni módulo: por decisión de jorge del 2026-12-03, la autoría 3D se hace externamente en **Blender** — ver `plan/docs/PIPELINE-BLENDER-OXP.md`.)*
 
 ---
 
