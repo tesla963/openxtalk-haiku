@@ -2,7 +2,11 @@
 
 - **Fecha:** 2026-12-03 · **Autor:** Antigravity (construye sobre la medición base de Lisa)
 - **Árbol auditado:** `tesla963/openxtalk-haiku-base` (`main` + rama `haiku-server-port`, commit `53a923d3`)
-- **Base legal del proyecto:** `LICENSE` (**GPLv3**) + `LICENSE-EXCEPTION.md` (excepción adicional de LiveCode Ltd que cubre **solo** Microsoft ATL y OpenSSL) + `NOTICE-OF-MODIFICATIONS.md` + `THIRD-PARTY-NOTICES.md`.
+- **Base legal del proyecto (raíz de `openxtalk-haiku-base`, verificado con `git ls-tree main` y `git ls-tree haiku-server-port`):**
+  - `./LICENSE` (**GPLv3**)
+  - `./LICENSE-EXCEPTION.md` (excepción adicional de LiveCode Ltd que cubre **solo** Microsoft ATL y OpenSSL)
+  - `./NOTICE-OF-MODIFICATIONS.md` (33 líneas, raíz del repo; *nota: no existe dentro de `plan/` ni en clones antiguos sin sincronizar*)
+  - `./THIRD-PARTY-NOTICES.md` (1.001 líneas, raíz del repo; *nota: inventario heredado de `SethMorrowSoftware/OpenXTalk-Beyond` para Windows/macOS/Linux, no cubre Haiku*)
 - **Regla de auditoría:** cada fila incluye ruta exacta y cita literal o estado `no determinado`. No se adorna ningún hueco.
 
 ---
@@ -69,7 +73,11 @@
 1. **`thirdparty/libskia/` (CRÍTICO mientras siga enlazado antes de F2):** las cabeceras remiten a un archivo `LICENSE` que **no existe** en `thirdparty/libskia/`. Hay que incorporar el texto íntegro BSD-3-Clause de Skia en `NOTICE` (y/o en `thirdparty/libskia/LICENSE`) antes de distribuir cualquier binario que enlace `libskia.a`.
 2. **`thirdparty/libffi/` (MEDIO):** no tiene archivo `LICENSE` propio; las cabeceras solo traen líneas de copyright sin el texto completo de permiso MIT exigido al redistribuir binarios. Debe incluirse el texto MIT de `libffi` en `NOTICE`.
 3. **`thirdparty/tools/perfect.c` (BAJO, solo build-time):** no tiene licencia en el archivo (solo URL de Bob Jenkins). No entra en el binario.
-4. **`toolchain/gentle/` (ALTO si se distribuye `lc-compile`):** GENTLE 97 tiene cláusula **no comercial** y genera runtime bajo **GPLv2**, en tensión directa con **GPLv3** (y prohíbe redistribuir `gentle`/`reflex`). En Haiku **no** debemos incluir `gentle`, `reflex` ni `lc-compile` en el `.hpkg` sin resolverlo antes.
+4. **`toolchain/gentle/` — GENTLE 97 Campus Edition (CRÍTICO para distribución y compatibilidad GPLv3, *ampliado con verificación de Lisa*):**
+   `toolchain/gentle/LICENSE` contiene **dos secciones** con restricciones severas:
+   - **Sección 1 (GENTLE 97 Campus Edition):** uso gratuito **solo personal, educativo o en proyectos no comerciales**; exige explícitamente *«Commercial usage of any kind requires a special license from Metarga GmbH»* y prohíbe la redistribución: *«You may not redistribute GENTLE 97»*.
+   - **Sección 2 (Software generado con GENTLE):** el código generado y su runtime (`grts`) se licencian bajo **GNU GPL versión 2** (texto GPLv2 adjunto en el mismo archivo).
+   - **Consecuencia más grave:** el parser/generador (`cyfront`/`cylex`/`cyyacc` y el código generado por GENTLE en `lc-compile`) queda bajo **GPLv2**; **GPLv2-only es incompatible con GPLv3**. Aunque upstream LiveCode lleve años distribuyéndolo así, eso **no lo hace legalmente limpio para un producto comercial**. No basta con excluir `lc-compile`/`gentle`/`reflex` del `.hpkg`: hay que revisar y resolver la compatibilidad GPLv2 vs GPLv3 de todo código generado por GENTLE que participe en el árbol o en la distribución.
 5. **Restos en `ide/` de OpenXTalk Lite (NO afectan a Haiku si no empaquetamos `ide/`):** `community.ferruslogic.plugin.devguides` (sin licencia), `com.livecode.widget.calendar` y `piechart` (sin autor ni licencia), `neville-segments.mp4` (sin autor ni licencia), `ide/Documentation/linked_files/` (sin términos), `fontawesome.ttf`/`lcideicons.ttf` (sin aviso), `community.openxtalk.plugin.oxtlite` (cláusula adicional anti-LiveCode incompatible con GPLv3 §7). **Solución limpia:** el paquete `.hpkg` de Haiku **excluye `ide/` por completo** y usa únicamente `ide-haiku/` (GPLv3 propio).
 
 ---
@@ -150,4 +158,15 @@ Con el árbol actual (`haiku-server-port`, `53a923d3`), **todavía NO se cumple 
 3. **Excluir explícitamente `ide/` (OpenXTalk Lite) y `toolchain/gentle` / `lc-compile`** del empaquetado `.hpkg` de Haiku, para no heredar archivos sin licencia ni la cláusula no comercial / GPLv2 de GENTLE.
 4. **Incluir `LICENSE` (GPLv3), `LICENSE-EXCEPTION.md` y `NOTICE-OF-MODIFICATIONS.md`** en el paquete `.hpkg` junto con la oferta de código fuente correspondiente (GPLv3 §6).
 
-Cumplidos esos 4 puntos, la distribución binaria en Haiku OS (motor + `ide-haiku/` + Bullet 3.17 + Qt3D aislado + Python/gnuplot como procesos externos) **SÍ cumple GPLv3 + MIT/BSD/zlib/LGPLv3 limpiamente**.
+Cumplidos esos 4 puntos —y resuelta la decisión sobre GENTLE (§6)—, la distribución binaria en Haiku OS (motor + `ide-haiku/` + Bullet 3.17 + Qt3D aislado + Python/gnuplot como procesos externos) **SÍ cumple GPLv3 + MIT/BSD/zlib/LGPLv3 limpiamente**.
+
+---
+
+## 6. Preguntas abiertas para jorge (decisiones de cumplimiento)
+
+| # | Pregunta abierta | Por qué importa |
+|---|---|---|
+| **(a)** | **¿Excluimos explícitamente `lc-compile` y todo `gentle`/`reflex` del paquete `.hpkg` de Haiku?** | Evita redistribuir GENTLE 97 (prohibido por su licencia) y evita enviar el runtime generado bajo GPLv2 dentro del paquete Haiku. |
+| **(b)** | **¿Preguntamos a los mantenedores de OpenXTalk (`SethMorrowSoftware/OpenXTalk-Beyond`) cómo gestionan legalmente GENTLE?** | En su propio `THIRD-PARTY-NOTICES.md` (líneas 968–972) reconocen que la compatibilidad GPLv2/no-comercial con GPLv3 «no ha sido revisada». |
+| **(c)** | **¿Evaluamos a futuro reemplazar el parser generado por GENTLE?** | Sustituir GENTLE por un generador libre compatible con GPLv3 (ej. Bison/Flex o parser manual) elimina de raíz la dependencia GPLv2/no-comercial si se planea uso comercial. |
+| **(d)** | **Si se necesitara licencia comercial de Metarga GmbH para GENTLE, ¿cuánto costaría y sigue vigente?** | Permite comparar el coste de licenciar Metarga frente al esfuerzo técnico de reemplazar el parser. |
