@@ -43,6 +43,7 @@
 
 - **SÍ entra:** planos (`.md`), contratos, resultados literales de pruebas, código fuente de sondas (`pruebas/*.cpp`), esquemas JSON de ejemplo (`.oxp`), scripts reproducibles de verificación.
 - **NUNCA entra:** claves SSH, tokens (`gho_`, API keys), binarios compilados (`.o`, `.a`, `.so`, `.hpkg`), dumps de terceros con derechos (PDFs de Be Inc., `.bbdoc` o assets de Buildbox), capturas pesadas sin comprimir.
+- **Regla de licencias de terceros (obligatoria):** ningún componente de terceros entra al repositorio ni se distribuye en un binario/paquete `.hpkg` sin su aviso de licencia verificado y registrado en `plan/docs/TERCEROS-LICENCIAS.md`; al añadir, actualizar o retirar un componente, el archivo `NOTICE` se regenera en el mismo commit.
 
 ---
 
