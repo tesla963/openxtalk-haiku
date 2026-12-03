@@ -1,12 +1,9 @@
+# MVP — movido
 
----
+Este archivo existió por error: la enmienda del backend gráfico se añadió aquí en vez de al documento real.
 
-## ENMIENDA 2026-12-03 (decisión de jorge: opción A)
+**El MVP vigente está en [`plan/docs/gui/MVP-BASE-MINIMA.md`](gui/MVP-BASE-MINIMA.md)** — 261 líneas, con la enmienda del 2026-12-03 incorporada.
 
-El MVP **incluye la capa gráfica del motor para Haiku**. Sin ella, el producto sería un editor
- de escenas al lado del motor y no OpenXTalk funcionando en Haiku.
+Documento de la decisión: [`plan/docs/EXPEDIENTE-BACKEND-GRAFICO.md`](EXPEDIENTE-BACKEND-GRAFICO.md).
 
-- Alcance y fases: `plan/docs/EXPEDIENTE-BACKEND-GRAFICO.md` (B0–B4, 2–3 semanas).
-- Criterio de aceptación que manda sobre todo lo demás: **un programa xTalk de dos líneas abre una
-  ventana de Haiku y escribe «hola» dentro**.
-- El editor y la física **no se retrasan**: avanzan en paralelo.
+> Regla que este error deja: **el MVP vive en un solo archivo**. Si aparece una copia, se convierte en puntero y se anota aquí.

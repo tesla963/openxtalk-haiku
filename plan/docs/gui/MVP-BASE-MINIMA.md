@@ -249,3 +249,13 @@ Diseñado para que Jorge pueda operar el 100 % del MVP sin tocar el ratón (acce
 | **A3** | ¿Idioma del GUI: español, inglés o ambos? | **Español de salida**, con todas las cadenas en una tabla separada (`strings_es.h`) lista para `BLocale`/`BCatalog` (inglés en 1 día cuando se quiera). | Jorge trabaja en español; separar las cadenas desde el día 1 evita retrabajo futuro a coste casi cero. |
 | **A4** | ¿Prioridad primera entrega: física o tours? | **Física primero (semana 1–2)** porque corre hoy en la VM sin P53; **Tours inmediatamente al cerrar F0b en la P53 (semana 2–3)**. | Aprovecha el tiempo muerto de hardware: los dos comparten exactamente este mismo MVP. |
 | **A5** | ¿Aceptamos v1 sin Mapa mental ni Lógica visual? | **Sí, fuera del MVP** (entran en `G8`/`F4`). Las reglas siguen ejecutándose desde `escena.json` y Hermes puede editarlas desde el día 1. | Ahorra **10,5 días** de riesgo UI (33 % del proyecto) antes de tener probado el corazón del sistema. |
+
+---
+
+## ENMIENDA 2026-12-03 (decisión de jorge: opción A)
+
+El MVP **incluye la capa gráfica del motor para Haiku**. Sin ella, el producto sería un editor de escenas al lado del motor y no OpenXTalk funcionando en Haiku.
+
+- Alcance y fases: `plan/docs/EXPEDIENTE-BACKEND-GRAFICO.md` (B0–B4, 2–3 semanas).
+- Criterio de aceptación que manda sobre todo lo demás: **un programa xTalk de dos líneas abre una ventana de Haiku y escribe «hola» dentro**.
+- El editor y la física **no se retrasan**: avanzan en paralelo.
