@@ -38,3 +38,14 @@
 | **A4** | **Prioridad primera entrega: física vs tours** | Física primero (corre ya en la VM); tours al cerrar medición F0b en P53. | *Propuesta de Antigravity, pendiente de OK* | `plan/docs/gui/MVP-BASE-MINIMA.md` §10 |
 | **A5** | **v1 sin Mapa mental ni Lógica visual** | Fuera del MVP (entran en `G8`/`F4`); las reglas siguen funcionando en `escena.json`. | *Propuesta de Antigravity, pendiente de OK* | `plan/docs/gui/MVP-BASE-MINIMA.md` §10 |
 | **F0b** | **Puerta de decisión Qt3D vs Plan B (`BGLView`)** | Medir FPS reales de Qt3D en la ThinkPad P53 con Haiku nativo; si falla o rinde mal, activar Plan B (`BGLView` + `assimp`). | *Pendiente de medición en P53* | `plan/docs/gui/15-QT3D-EN-HAIKU.md` |
+
+
+## D-2026-12-03b · El backend gráfico del motor entra al MVP
+
+**Decisión (jorge):** opción A. El MVP incluye la capa gráfica de Haiku para el motor
+(`MCPlatform*`, 16 métodos de ventana + 8 de superficie, imitando macOS).
+**Motivo:** sin ella no se cumple la meta 1 («OpenXTalk funcionando en Haiku con su GUI»);
+lo planificado sería un editor de escenas al lado del motor.
+**Criterio:** un programa xTalk de dos líneas abre una ventana de Haiku y escribe «hola».
+**Coste:** +2–3 semanas, en paralelo al editor y a la física.
+**Documento:** `plan/docs/EXPEDIENTE-BACKEND-GRAFICO.md`.
