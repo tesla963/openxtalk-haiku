@@ -11,8 +11,10 @@ Si eres un agente de IA o una persona que se incorpora: lee en este orden y no n
 | 3 | [`plan/AGENTES.md`](plan/AGENTES.md) | quién hace qué y las reglas de trabajo |
 | 4 | [`plan/HISTORIA.md`](plan/HISTORIA.md) | cronología con fechas, muros, soluciones y errores corregidos |
 | 5 | [`plan/docs/PROTOCOLO-REPOSITORIO.md`](plan/docs/PROTOCOLO-REPOSITORIO.md) | **reglas obligatorias** de este repositorio |
-| 6 | [`plan/docs/gui/23-LECCIONES-VERIFICADAS.md`](plan/docs/gui/23-LECCIONES-VERIFICADAS.md) | trampas ya pagadas: leer antes de escribir código |
-| 7 | [`plan/docs/gui/MVP-BASE-MINIMA.md`](plan/docs/gui/MVP-BASE-MINIMA.md) | qué se construye primero y qué no |
+| 6 | [`plan/docs/DECISIONES.md`](plan/docs/DECISIONES.md) | mapa de decisiones cerradas y pendientes de OK de jorge |
+| 7 | [`plan/docs/ENTORNO.md`](plan/docs/ENTORNO.md) | acceso VM Haiku, paquetes, comandos de compilación y regla Bullet |
+| 8 | [`plan/docs/gui/23-LECCIONES-VERIFICADAS.md`](plan/docs/gui/23-LECCIONES-VERIFICADAS.md) | trampas ya pagadas: leer antes de escribir código |
+| 9 | [`plan/docs/gui/MVP-BASE-MINIMA.md`](plan/docs/gui/MVP-BASE-MINIMA.md) | qué se construye primero y qué no |
 
 ---
 

@@ -1,6 +1,6 @@
 # OpenXTalk-Beyond en Haiku OS — planos del proyecto
 
-**Repositorio privado de planificación.** Aquí no hay código del producto todavía: aquí está **todo lo que sabemos, lo que decidimos y lo que medimos** antes de empezar a construir.
+**Repositorio privado unificado (`tesla963/openxtalk-haiku-base`).** Contiene el árbol de OpenXTalk-Beyond con la GUI moderna (`main`), la rama del port a Haiku (`haiku-server-port`, commit `53a923d3`), y esta carpeta `plan/` con **todo lo que sabemos, lo que decidimos y lo que medimos**.
 
 > Si eres un agente de IA recién llegado: lee **este README**, después `ESTADO.md`, después `AGENTES.md`, y luego `HISTORIA.md`. Con eso entiendes el proyecto sin que nadie te lo explique de cero.
 
@@ -35,7 +35,7 @@ Antes de poner el primer ladrillo, el plano tiene que estar escrito y a la vista
 | `ESTADO.md` | estado actual: qué está hecho, qué está probado, qué no, y qué sigue |
 | `AGENTES.md` | quién hace qué y con qué reglas (jorge, Lisa, Antigravity, Claude) |
 | `HISTORIA.md` | cronología de lo hecho, con fechas y evidencia |
-| `docs/` | documentos de trabajo del proyecto (`ENTORNO.md`, `PROTOCOLO-REPOSITORIO.md`, propuesta, spec, build, CLI/MCP, Python, sonda Bullet) |
+| `docs/` | documentos de trabajo del proyecto (`ENTORNO.md`, `DECISIONES.md`, `PROTOCOLO-REPOSITORIO.md`, propuesta, spec, build, CLI/MCP, Python, sonda Bullet) |
 | `docs/gui/` | **la mesa de planificación de la GUI**: índice, briefs, MVP, manual de funcionalidad, contratos, plugins, entorno Genio, lecciones |
 | `docs/buildbox/` | ingeniería inversa de Buildbox: encargo, informe y notas |
 | `pruebas/` | código de las sondas usadas para medir (Qt3D y Bullet) |
@@ -58,7 +58,7 @@ Documentos clave, en orden de lectura:
 | Proyectos `.bbdoc` de Buildbox y sus assets | propietarios; solo se documenta su estructura |
 | Llaves, tokens, contraseñas | nunca entran a un repositorio |
 | Artefactos de compilación (`.o`, binarios, `.hpkg`) | se regeneran; aquí van las fuentes y las medidas |
-| El código del motor OpenXTalk-Beyond y futuro IDE | vive en su propio fork `tesla963/OpenXTalk-Beyond` (GPLv3): motor en rama `haiku-server-port` (commit `2c3c77d1`); el código del IDE vivirá en la rama `haiku-ide`, carpeta `ide-haiku/` *(decisión propuesta por Lisa, pendiente del OK de jorge)* — este repo (`openxtalk-haiku`) se queda solo con planos, decisiones y medidas |
+| El código del motor OpenXTalk-Beyond y futuro IDE | vive en este mismo repositorio (`tesla963/openxtalk-haiku-base`, GPLv3): `main` = GUI moderna (`mac-*.mm`), `haiku-server-port` = port del motor (commit `53a923d3`); `oxt_ide_bridge.h` y el código del IDE irán en la rama `haiku-ide`, carpeta `ide-haiku/` *(decisión propuesta por Lisa, pendiente del OK de jorge)*. El repo viejo `openxtalk-haiku` queda archivado. |
 
 ## 5 · Reglas del proyecto
 

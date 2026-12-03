@@ -34,9 +34,9 @@
 
 | Componente | Ruta / Referencia | Detalle |
 |---|---|---|
-| **Repo de planos (este)** | `tesla963/openxtalk-haiku` (privado) | Solo planos, decisiones, contratos y sondas |
-| **Fork del motor (en VM)** | `/boot/home/oxt-beyond` (`tesla963/OpenXTalk-Beyond`, GPLv3) | Rama activa del motor: **`haiku-server-port`** · último commit verificado: **`2c3c77d1`** (47 archivos, `+1008/-211`). Tamaño en disco con build: **2,8 GB** (17.901 entradas, 1.740 `.o`). |
-| **Futuro código del IDE** | Rama `haiku-ide`, carpeta `ide-haiku/` dentro de `tesla963/OpenXTalk-Beyond` | *(Decisión propuesta por Lisa, pendiente del OK de jorge)* |
+| **Repo único (fuente de verdad)** | `tesla963/openxtalk-haiku-base` (privado, GPLv3) | `main` = árbol OpenXTalk-Beyond con GUI moderna (`mac-*.mm`, `MCPlatform*`); `plan/` = todos los planos y sondas; `upstream` = `SethMorrowSoftware/OpenXTalk-Beyond`. El repo viejo `openxtalk-haiku` queda archivado (solo lectura). |
+| **Port del motor Haiku** | Rama **`haiku-server-port`** (commit **`53a923d3`** en GitHub; clon de trabajo en VM: `/boot/home/oxt-beyond`) | 47 archivos, `+1008/-211`. Tamaño en disco en la VM con build: **2,8 GB** (17.901 entradas, 1.740 `.o`). |
+| **Futuro código del IDE** | Rama **`haiku-ide`**, carpeta **`ide-haiku/`** dentro de este mismo repo (`tesla963/openxtalk-haiku-base`) | Incluye `oxt_ide_bridge.h` y el IDE nativo *(decisión propuesta por Lisa, pendiente del OK de jorge)*. |
 | **Binarios instalados en VM** | `/boot/home/config/non-packaged/bin/` | `oxt-server`, `oxt-cli`, `oxt-mcp`, `oxt-py`, `oxt-build` |
 | **Sondas en VM** | `/boot/home/physics-test/` · `/boot/home/genio-smoke/` | Pruebas independientes fuera del árbol del motor |
 
