@@ -117,3 +117,22 @@ Blender no habla con el sistema directamente: usa **GHOST**. En Haiku alguien ya
 - Vulkan.
 - Igualar el rendimiento de la Mac: aquí se mide «sirve para autoría», no «va rápido».
 - Portar Blender 5.x mientras 4.2 no esté resuelto.
+
+---
+
+## 7 · Repositorio de trabajo (creado el 2026-12-03)
+
+| Dato | Valor |
+|---|---|
+| Fork **público** | **https://github.com/tesla963/blender-haiku** — fork real de `blender/blender` |
+| Rama base | **`blender-v4.2-release`** = **Blender 4.2.23 LTS** (commit `d0cbe849`) |
+| Rama de trabajo | **`haiku-4.2`** (ya creada y subida) |
+| Remotos | `origin` → el fork · `upstream` → `blender/blender` |
+| Clon local | `~/.hermes/work/blender-haiku` (superficial, `--depth 1`) |
+
+**Reglas de trabajo:**
+
+1. Todo lo nuestro va en la rama `haiku-4.2`, con los commits en prefijo **`haiku: `** para distinguirlos de upstream.
+2. **El build se ejecuta en Haiku**, no en la Mac. La Mac solo sirve para leer el código y hacer commits.
+3. Sincronizar con upstream: `git fetch upstream blender-v4.2-release`.
+4. No se toca `main` ni otras ramas del fork.
