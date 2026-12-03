@@ -407,7 +407,7 @@ static inline MCGFont MCFontStructToMCGFont(MCFontStruct *p_font)
 	return t_font;
 }
 
-#elif defined(_MAC_DESKTOP) || defined(_MAC_SERVER)
+#elif defined(_MAC_DESKTOP) || defined(_MAC_SERVER) || defined(_HAIKU_SERVER)
 
 static inline MCGFont MCFontStructToMCGFont(MCFontStruct *p_font)
 {

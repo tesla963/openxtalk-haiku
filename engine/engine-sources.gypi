@@ -876,6 +876,7 @@
 			'src/srvmultipart.cpp',
 			'src/srvoutput.cpp',
 			'src/srvposix.cpp',
+			'src/haiku-server-system.cpp',
 			'src/srvscript.cpp',
 			'src/srvsession.cpp',
 			'src/srvwindows.cpp',
@@ -1193,10 +1194,11 @@
 				},
 			],
 			[
-				'OS == "linux"',
+				'OS == "linux" or OS == "haiku"',
 				{
 					'sources!':
 					[
+						'src/srvwindows.cpp',
 						'src/player-platform.cpp',
 						'src/tilecachegl.cpp',
 						'src/tilecachegl3.x.cpp',
@@ -1238,7 +1240,13 @@
 				},
 			],
 			[
-				'OS != "linux" and OS != "mac"',
+				'OS != "haiku"',
+				{
+					'sources!': [ 'src/haiku-server-system.cpp' ],
+				},
+			],
+			[
+				'OS != "linux" and OS != "mac" and OS != "haiku"',
 				{
 					'sources!':
 					[

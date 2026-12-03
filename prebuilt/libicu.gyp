@@ -16,6 +16,16 @@
 		'conditions':
 		[
 			[
+				'host_os == "haiku"',
+				{
+					'variables':
+					{
+						'prebuilt_icu_bin_dir': '/boot/system/bin',
+						'prebuilt_icu_share_dir': 'share',
+					},
+				},
+			],
+			[
 				'host_os == "mac"',
 				{
 					'variables':
@@ -175,6 +185,12 @@
 									},
 								],
 							],
+						},
+					],
+					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-licui18n', '-licuio', '-licuuc', '-licudata' ],
 						},
 					],
 					[
@@ -382,40 +398,36 @@
 		{
 			'target_name': 'encode_minimal_icu_data',
 			'type': 'none',
-			
 			'toolsets': ['host', 'target'],
-
-			'dependencies':
+			'conditions':
 			[
-				'minimal_icu_data',
-			],
-			
-			'actions':
-			[
-				{
-					'action_name': 'encode_minimal_icu_data',
-					'inputs':
-					[
-						'<(SHARED_INTERMEDIATE_DIR)/data/icudata-minimal.dat',
-						'../util/encode_data.pl',
-					],
-					'outputs':
-					[
-						'<(SHARED_INTERMEDIATE_DIR)/src/icudata-minimal.cpp',
-					],
-					
-					'action':
-					[
-						'<@(perl)',
-						'../util/encode_data.pl',
-						'<(SHARED_INTERMEDIATE_DIR)/data/icudata-minimal.dat',
-						'<@(_outputs)',
-						# Really nasty hack to prevent this from being treated as a path
-						'$(this_is_an_undefined_variable)s_icudata',
-					],
-				},
+				[
+					'OS == "haiku"',
+					{
+						'actions':
+						[
+							{
+								'action_name': 'encode_minimal_icu_data_haiku_stub',
+								'inputs': [],
+								'outputs': [ '<(SHARED_INTERMEDIATE_DIR)/src/icudata-minimal.cpp' ],
+								'action': [ 'python3', '-c', 'import pathlib,sys; p=pathlib.Path(sys.argv[1]); p.parent.mkdir(parents=True,exist_ok=True); p.write_text("unsigned char s_icudata[1] = {0}; ")', '<@(_outputs)' ],
+							},
+						],
+					},
+					{
+						'dependencies': [ 'minimal_icu_data' ],
+						'actions':
+						[
+							{
+								'action_name': 'encode_minimal_icu_data',
+								'inputs': [ '<(SHARED_INTERMEDIATE_DIR)/data/icudata-minimal.dat', '../util/encode_data.pl' ],
+								'outputs': [ '<(SHARED_INTERMEDIATE_DIR)/src/icudata-minimal.cpp' ],
+								'action': [ '<@(perl)', '../util/encode_data.pl', '<(SHARED_INTERMEDIATE_DIR)/data/icudata-minimal.dat', '<@(_outputs)', '$(this_is_an_undefined_variable)s_icudata' ],
+							},
+						],
+					},
+				],
 			],
 		},
-		
 	],
 }

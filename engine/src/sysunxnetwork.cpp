@@ -15,6 +15,12 @@ You should have received a copy of the GNU General Public License
 along with LiveCode.  If not see <http://www.gnu.org/licenses/>.  */
 
 #include "prefix.h"
+#if defined(__HAIKU__)
+#ifndef _DEFAULT_SOURCE
+#define _DEFAULT_SOURCE 1
+#endif
+#include <bsd/ifaddrs.h>
+#endif
 
 #include "globdefs.h"
 #include "filedefs.h"

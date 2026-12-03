@@ -166,6 +166,7 @@
 			'target_name': 'server',
 			'type': 'executable',
 			'product_name': 'server-community',
+			'variables': { 'server_mode': 1 },
 			
 			'toolsets': ['host', 'target'],
 

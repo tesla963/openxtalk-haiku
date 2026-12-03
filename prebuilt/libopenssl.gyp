@@ -31,7 +31,7 @@
 						},
 					],
 					[
-						'toolset_os != "win"',
+						'toolset_os != "win" and toolset_os != "haiku"',
 						{
 							'include_dirs':
 							[
@@ -67,7 +67,7 @@
 						},
 					],
 					[
-						'toolset_os != "win"',
+						'toolset_os != "win" and toolset_os != "haiku"',
 						{
 							'include_dirs':
 							[
@@ -90,6 +90,12 @@
 								'lib/mac/libcustomcrypto.a',
 								'lib/mac/libcustomssl.a',
 							],
+						},
+					],
+					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-lssl', '-lcrypto' ],
 						},
 					],
 					[

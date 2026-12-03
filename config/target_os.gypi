@@ -29,6 +29,15 @@
 			},
 		],
 		[
+			'OS == "haiku"',
+			{
+				'includes':
+				[
+					'haiku.gypi',
+				],
+			},
+		],
+		[
 			'OS == "android"',
 			{
 				'includes':

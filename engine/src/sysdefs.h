@@ -86,7 +86,7 @@ along with LiveCode.  If not see <http://www.gnu.org/licenses/>.  */
 #define MCSSL
 #define FEATURE_NOTIFY 1
 
-#elif defined(_LINUX_SERVER) || defined(_DARWIN_SERVER)
+#elif defined(_LINUX_SERVER) || defined(_DARWIN_SERVER) || defined(_HAIKU_SERVER)
 
 #define PLATFORM_STRING "Linux"
 
@@ -145,7 +145,7 @@ along with LiveCode.  If not see <http://www.gnu.org/licenses/>.  */
 #if defined(_MSC_VER)
 #define _HAS_VSCPRINTF
 #define _HAS_QSORT_S
-#elif defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER) || defined(__EMSCRIPTEN__)
+#elif defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER) || defined(_HAIKU_SERVER) || defined(_HAIKU_SERVER) || defined(__EMSCRIPTEN__)
 #define _HAS_VSNPRINTF
 #undef _HAS_QSORT_R
 #elif defined(_MAC_DESKTOP) || defined(_MAC_SERVER) || defined(_DARWIN_SERVER)
@@ -411,7 +411,7 @@ struct MCFontStruct
 #define SECONDS_MIN -32535244799.0
 #define SECONDS_MAX 32535244799.0
 
-#elif defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER) || defined(__EMSCRIPTEN__)
+#elif defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER) || defined(_HAIKU_SERVER) || defined(_HAIKU_SERVER) || defined(__EMSCRIPTEN__)
 
 #include <stdarg.h>
 #include <errno.h>
@@ -684,7 +684,7 @@ struct MCWindowShape
 
 ////////////////////////////////////////
 
-#if !defined(_LINUX_DESKTOP) && !defined(_LINUX_SERVER)
+#if !defined(_LINUX_DESKTOP) && !defined(_LINUX_SERVER) && !defined(_HAIKU_SERVER)
 struct MCBitmap
 {
 	uint2 width, height;

@@ -39,7 +39,7 @@ along with LiveCode.  If not see <http://www.gnu.org/licenses/>.  */
 #include <pthread.h>
 #define USE_PTHREADS
 #define USE_PIPE
-#elif defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER)
+#elif defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER) || defined(_HAIKU_SERVER)
 #include <pthread.h>
 #include <unistd.h>
 #define USE_PTHREADS

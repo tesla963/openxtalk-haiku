@@ -86,7 +86,7 @@ enum {
 static bool cgi_send_cookies(void);
 static bool cgi_send_headers(void);
 
-#if !defined(_LINUX_SERVER) && !defined(_MAC_SERVER)
+#if !defined(_LINUX_SERVER) && !defined(_HAIKU_SERVER) && !defined(_MAC_SERVER)
 static char *strndup(const char *s, size_t n)
 {
 	char *r;

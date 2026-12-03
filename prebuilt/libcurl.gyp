@@ -32,7 +32,7 @@
 						},
 					],
 					[
-						'toolset_os != "win"',
+						'toolset_os != "win" and toolset_os != "haiku"',
 						{
 							'include_dirs':
 							[
@@ -54,6 +54,12 @@
 							[
 								'$(SDKROOT)/usr/lib/libcurl.dylib',
 							],
+						},
+					],
+					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-lcurl' ],
 						},
 					],
 					[

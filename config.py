@@ -31,7 +31,8 @@ KNOWN_PLATFORMS = (
     'android-armv6', 'android-armv7', 'android-arm64', 'android-x86', 'android-x86_64',
     'mac',
     'win-x86', 'win-x86_64', 
-    'emscripten'
+    'emscripten',
+    'haiku-x86_64'
 )
 
 def usage(exit_status):
@@ -102,6 +103,8 @@ def guess_platform():
     arch = platform.machine()
     if system == 'Darwin':
         return 'mac'
+    if system == 'Haiku':
+        return 'haiku-' + arch
     if system == 'Linux':
         if re.match('^(x|i.?)86$', arch) is not None:
             return 'linux-x86'
@@ -257,7 +260,7 @@ def host_platform(opts):
     opts['HOST_PLATFORM'] = guess_platform()
 
 def guess_xcode_arch(target_sdk):
-    sdk, ver = re.match('^([^\d]*)(\d*)', target_sdk).groups()
+    sdk, ver = re.match(r'^([^\d]*)(\d*)', target_sdk).groups()
     if sdk == 'macosx':
         # Build for the machine's own architecture (Apple Silicon or Intel)
         machine = platform.machine()
@@ -308,7 +311,7 @@ def validate_gyp_settings(opts):
         validate_os(opts)
 
         build_os = opts['OS']
-        if build_os in ('linux', 'android', 'emscripten'):
+        if build_os in ('linux', 'android', 'emscripten', 'haiku'):
             format = 'make-linux'
         elif build_os == 'mac':
             format = 'xcode'
@@ -777,8 +780,16 @@ def export_opts(opts, names):
 
 def gyp_define_args(opts, names):
     return ['-D{}={}'.format(key, opts[value])
-            for key, value in names.iteritems()
+            for key, value in names.items()
             if opts[value] is not None]
+
+def configure_haiku(opts):
+    host_platform(opts)
+    validate_target_arch(opts)
+    configure_toolchain(opts)
+    export_opts(opts, ('CC', 'CXX', 'AR', 'LINK', 'OBJCOPY', 'OBJDUMP', 'STRIP', 'LD'))
+    args = core_gyp_args(opts) + ['-Dtarget_arch=' + opts['TARGET_ARCH']]
+    exec_gyp(args + opts['GYP_OPTIONS'])
 
 def configure_linux(opts):
     host_platform(opts)
@@ -864,6 +875,7 @@ def configure(args):
     validate_os(opts)
     configure_procs = {
         'linux': configure_linux,
+        'haiku': configure_haiku,
         'emscripten': configure_emscripten,
         'android': configure_android,
         'win': configure_win,

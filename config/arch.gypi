@@ -62,7 +62,13 @@
 					},
 				],
 				[
-					'OS != "mac" and uname_s != "Darwin" and uname_s != "win"',
+					'uname_s == "Haiku"',
+					{
+						'host_os': 'haiku',
+					},
+				],
+				[
+					'OS != "mac" and uname_s != "Darwin" and uname_s != "win" and uname_s != "Haiku"',
 					{
 						'host_os': 'linux',
 					},

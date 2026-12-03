@@ -197,6 +197,14 @@
 			'conditions':
 			[
 				[
+					'toolset_os == "haiku"',
+					{
+						'type': 'none',
+						'platform_include_dirs': [],
+						'link_settings': { 'libraries': [ '-lffi' ] },
+					},
+				],
+				[
 					'toolset_os == "mac" and toolset_arch != "arm64"',
 					{
 						'platform_include_dirs':

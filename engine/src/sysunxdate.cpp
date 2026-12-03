@@ -45,8 +45,11 @@ along with LiveCode.  If not see <http://www.gnu.org/licenses/>.  */
 #define sys_mktime em_mktime
 #define sys_gmtime gmtime
 #define sys_timegm em_timegm
-#elif defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER) || defined(_DARWIN_SERVER) || defined(_ANDROID_MOBILE)
+#elif defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER) || defined(_HAIKU_SERVER) || defined(_DARWIN_SERVER) || defined(_ANDROID_MOBILE)
 #include <time.h>
+#if defined(__HAIKU__)
+extern "C" time_t timegm(struct tm *tm);
+#endif
 #define sys_time_t time_t
 #define sys_localtime localtime
 #define sys_mktime mktime

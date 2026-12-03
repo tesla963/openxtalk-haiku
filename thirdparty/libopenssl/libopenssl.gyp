@@ -315,7 +315,7 @@
 			}
 		],
 		[
-			'OS == "emscripten"',
+			'OS == "emscripten" or OS == "haiku"',
 			{
 				'targets':
 				[

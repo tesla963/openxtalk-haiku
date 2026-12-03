@@ -21,16 +21,9 @@
 // different builds.
 //
 // [[ Patch ]] Emscripten support
+#include <cstddef>
 namespace {
-#if defined(SK_BUILD_FOR_WIN32) || defined(SK_BUILD_FOR_MAC) || defined(__EMSCRIPTEN__)
-    // Use std::max_align_t for compiles that follow the standard.
-    #include <cstddef>
     using SystemAlignment = std::max_align_t;
-#else
-    // Ubuntu compiles don't have std::max_align_t defined, but MSVC does not define max_align_t.
-    #include <stddef.h>
-    using SystemAlignment = max_align_t;
-#endif
 }
 
 /*

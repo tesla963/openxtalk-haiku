@@ -121,6 +121,12 @@
 						},
 					],
 					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-lexpat' ],
+						},
+					],
+					[
 						'toolset_os == "android"',
 						{
 							'conditions':
@@ -193,6 +199,12 @@
 							[
 								'-lz',
 							],
+						},
+					],
+					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-lz' ],
 						},
 					],
 					[
@@ -289,6 +301,12 @@
 						},
 					],
 					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-lgif' ],
+						},
+					],
+					[
 						'toolset_os == "android"',
 						{
 							'conditions':
@@ -379,6 +397,12 @@
 							[
 								'-ljpeg',
 							],
+						},
+					],
+					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-ljpeg' ],
 						},
 					],
 					[
@@ -475,6 +499,12 @@
 						},
 					],
 					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-lpng16' ],
+						},
+					],
+					[
 						'toolset_os == "android"',
 						{
 							'conditions':
@@ -515,6 +545,7 @@
 		{
 			'target_name': 'thirdparty_prebuilt_skia',
 			'type': 'none',
+			'conditions': [ [ 'OS == "haiku"', { 'dependencies': [ '../thirdparty/libskia/libskia.gyp:libskia' ] } ] ],
 
 			'toolsets': ['host','target'],
 
@@ -1000,6 +1031,12 @@
 						},
 					],
 					[
+						'toolset_os == "haiku"',
+						{
+							'libraries': [ '-lpcre', '-lpcre16' ],
+						},
+					],
+					[
 						'toolset_os == "android"',
 						{
 							'conditions':
@@ -1337,6 +1374,12 @@
 
 			'conditions':
 			[
+				[
+					'toolset_os == "haiku"',
+					{
+						'platform_include_dirs': [],
+					},
+				],
 				[
 					'toolset_os == "mac" and toolset_arch != "arm64"',
 					{

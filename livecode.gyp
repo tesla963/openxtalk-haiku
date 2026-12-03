@@ -26,26 +26,26 @@
 			'target_name': 'LiveCode-all',
 			'type': 'none',
 			
-			'dependencies':
-			[
-				# Engines
-				'engine/engine.gyp:standalone',
-
-				# LCB toolchain
-				'toolchain/toolchain.gyp:toolchain-all',
-
-				# Widgets and libraries
-				'extensions/extensions.gyp:extensions',
-
-				# lcidlc
-				'lcidlc/lcidlc.gyp:lcidlc',
-			],
-			
 			'conditions':
 			[
+				[
+					'OS == "haiku"',
+					{
+						'dependencies': [ 'engine/engine.gyp:server' ],
+					},
+					{
+						'dependencies':
+						[
+							'engine/engine.gyp:standalone',
+							'toolchain/toolchain.gyp:toolchain-all',
+							'extensions/extensions.gyp:extensions',
+							'lcidlc/lcidlc.gyp:lcidlc',
+						],
+					},
+				],
 				
 				[
-					'OS != "emscripten"',
+					'OS != "emscripten" and OS != "haiku"',
 					{
 						'dependencies':
 						[
@@ -59,7 +59,7 @@
 					},
 				],
 				[
-					'mobile == 0',
+					'mobile == 0 and OS != "haiku"',
 					{
 						'dependencies':
 						[
@@ -108,7 +108,7 @@
 					},
 				],
 				[
-					'OS != "emscripten"',
+					'OS != "emscripten" and OS != "haiku"',
 					{
 						'dependencies':
 						[
@@ -201,7 +201,7 @@
 			'conditions':
 			[
 				[
-					'mobile == 0',
+					'mobile == 0 and OS != "haiku"',
 					{
 						'dependencies':
 						[

@@ -253,7 +253,7 @@ void MCS_preinit()
 	MCsystem = MCDesktopCreateWindowsSystem();
 #elif defined(_MAC_SERVER)
 	MCsystem = MCDesktopCreateMacSystem();
-#elif defined(_LINUX_SERVER) /*|| defined(_DARWIN_SERVER)*/
+#elif defined(_LINUX_SERVER) || defined(_HAIKU_SERVER) /*|| defined(_DARWIN_SERVER)*/
 	MCsystem = MCDesktopCreateLinuxSystem();
 #elif defined(_MAC_DESKTOP)
     MCsystem = MCDesktopCreateMacSystem();
@@ -1917,7 +1917,7 @@ bool MCS_isfinite(double p_number)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#if defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER)
+#if defined(_LINUX_DESKTOP) || defined(_LINUX_SERVER) || defined(_HAIKU_SERVER)
 // The system locale is the one the user's environment names for collation,
 // as libc would choose it: LC_ALL, then LC_COLLATE, then LANG. A POSIX
 // name such as "tr_TR.UTF-8" or "de_DE@euro" becomes the ICU name "tr_TR"

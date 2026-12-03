@@ -136,7 +136,7 @@ void __MCUnreachable(void)
 	abort();
 }
 
-#elif defined(_MACOSX) || defined(_LINUX)
+#elif defined(_MACOSX) || defined(_LINUX) || defined(_HAIKU)
 
 #include <unistd.h>
 

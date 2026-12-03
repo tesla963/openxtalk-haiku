@@ -37,6 +37,25 @@
 					'-Wno-error=incompatible-function-pointer-types',
 				],
 			},
+
+			'conditions':
+			[
+				[
+					'OS == "haiku" or OS == "linux"',
+					{
+						'cflags_c!': [ '-std=gnu99' ],
+						'cflags_c':
+						[
+							'-std=gnu89',
+							'-Wno-implicit-int',
+							'-Wno-implicit-function-declaration',
+							'-Wno-int-conversion',
+							'-Wno-incompatible-pointer-types',
+							'-Wno-return-mismatch',
+						],
+					},
+				],
+			],
 	
 			'dependencies':
 			[ 

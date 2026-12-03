@@ -1848,7 +1848,7 @@
                     },
                 ],
 				[
-					'toolset_os in ("linux", "emscripten")',
+					'toolset_os in ("linux", "emscripten", "haiku")',
 					{
 						# Work around unreliable platform detection in the Skia headers
 						'defines':
@@ -1913,6 +1913,26 @@
                         ],
 					},
 				],
+                [
+                    'toolset_os == "haiku"',
+                    {
+                        'include_dirs': [ '/boot/system/develop/headers/freetype2' ],
+                        'sources!':
+                        [
+                            'src/ports/SkFontHost_none.cpp',
+                            'src/ports/SkImageEncoder_none.cpp',
+                            'src/ports/SkImageGenerator_none.cpp',
+                            'src/ports/SkOSFile_none.cpp',
+                            'src/ports/SkTLS_none.cpp',
+                        ],
+                        'sources/':
+                        [
+                            ['exclude', 'fontconfig'],
+                            ['exclude', 'FontConfig'],
+                            ['exclude', 'SkFontMgr_custom'],
+                        ],
+                    },
+                ],
                 [
                     'toolset_os == "linux"',
                     {

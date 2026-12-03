@@ -369,6 +369,12 @@
 						},
 					],
 					[
+						'OS == "haiku"',
+						{
+							'libraries': [ '-liconv', '-lnetwork', '-lbsd', '-lfreetype' ],
+						},
+					],
+					[
 						'OS == "android" and _toolset == "target"',
 						{
 							'libraries':

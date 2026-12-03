@@ -152,8 +152,10 @@ bool __MCUnicodeInitialize()
     bool t_success = true;
 
     UErrorCode t_error = U_ZERO_ERROR;
+#if !defined(__HAIKU__)
     udata_setCommonData(s_icudata, &t_error);
     t_success = t_error == U_ZERO_ERROR;
+#endif
 
     // FG-2014-07-28: [[ Bugfix 12974 ]]
     // This is required to work around an ICU crashing bug in 52.1 - according

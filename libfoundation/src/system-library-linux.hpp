@@ -34,6 +34,9 @@
  */
 
 #include "system-library-posix.hpp"
+#if defined(__HAIKU__)
+#include <kernel/image.h>
+#endif
 
 #include <link.h>
 #include <sys/stat.h>
@@ -42,12 +45,48 @@
 class __MCSLibraryHandleLinux: public __MCSLibraryHandlePosix
 {
 public:
+#if defined(__HAIKU__)
+    ~__MCSLibraryHandleLinux(void)
+    {
+        if (m_handle == reinterpret_cast<void *>(static_cast<intptr_t>(-2)))
+            m_handle = nullptr;
+    }
+
+    void *LookupSymbol(MCStringRef p_symbol) const
+    {
+        if (m_handle == reinterpret_cast<void *>(static_cast<intptr_t>(-2)))
+        {
+            MCAutoStringRefAsCString t_cstring_symbol;
+            if (!t_cstring_symbol.Lock(p_symbol))
+                return nullptr;
+            return dlsym(RTLD_DEFAULT, *t_cstring_symbol);
+        }
+        return __MCSLibraryHandlePosix::LookupSymbol(p_symbol);
+    }
+#endif
     /* This function will not work 100% correctly (for all addresses) until
      * we compile with PIC. */
     bool CreateWithAddress(void *p_address)
     {
         void *t_dl_handle = nullptr;
         
+#if defined(__HAIKU__)
+        Dl_info t_addr_info;
+        if (dladdr(p_address, &t_addr_info) != 0 &&
+            t_addr_info.dli_fname != nullptr &&
+            *(t_addr_info.dli_fname) != '\0')
+        {
+            t_dl_handle = dlopen(t_addr_info.dli_fname, RTLD_LAZY);
+        }
+        if (t_dl_handle == nullptr)
+        {
+            /* On Haiku, dlopen(NULL, ...) returns RTLD_DEFAULT == (void*)0.
+             * Use a non-null sentinel so IsDefined() is true and LookupSymbol()
+             * delegates to dlsym(RTLD_DEFAULT, ...). */
+            m_handle = reinterpret_cast<void *>(static_cast<intptr_t>(-2));
+            return true;
+        }
+#else
         /* We use dladdr1 to get both the Dl_info and the link map entry. */
         Dl_info t_addr_info;
         struct link_map *t_link_map = nullptr;
@@ -72,6 +111,7 @@ public:
                                      RTLD_LAZY);
             }
         }
+#endif
 
         if (t_dl_handle == nullptr)
         {
@@ -87,6 +127,16 @@ public:
     bool
     CopyNativePath(MCStringRef& r_native_path) const
     {
+#if defined(__HAIKU__)
+        image_info t_info;
+        int32 t_cookie = 0;
+        while (get_next_image_info(0, &t_cookie, &t_info) == B_OK)
+        {
+            if (t_info.type == B_APP_IMAGE)
+                return MCStringCreateWithSysString(t_info.name, r_native_path);
+        }
+        return __MCSLibraryThrowResolvePathFailed();
+#else
         struct link_map *t_link_map = nullptr;
         if (dlinfo(m_handle,
                    RTLD_DI_LINKMAP,
@@ -114,6 +164,7 @@ public:
         }
             
         return MCStringCreateWithSysString(t_link_map->l_name, r_native_path);
+#endif
     }
 };
 
