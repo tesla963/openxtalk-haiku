@@ -44,8 +44,8 @@ Nadie se queda esperando al otro, y nadie resuelve solo.
 7. **No contaminar sesiones**: cada tema en su sesión; lo ajeno al alcance se aparca, no se mezcla.
 8. **Accesibilidad OBLIGATORIA (requisito duro del dueño)**: jorge tiene ambliopía (ojo vago) y trabaja **100 % por atajos de teclado**; toda función de la UI debe poderse operar sin ratón.
 9. **Hardware de medición**: la **ThinkPad P53 con Haiku nativo** es la única fuente válida de FPS; su puesta a punto la gestiona jorge en su propia sesión, no forma parte de este plan.
-10. **Ubicación del código del IDE** *(decisión propuesta por Lisa, pendiente del OK de jorge)*: vivirá dentro del fork `tesla963/OpenXTalk-Beyond`, rama `haiku-ide`, carpeta `ide-haiku/` (misma licencia GPLv3 y sincronizado con `oxt_ide_bridge.h`). Este repo (`openxtalk-haiku`) se queda solo con planos, decisiones y medidas.
-11. **Protocolo de repositorio**: seguir `docs/PROTOCOLO-REPOSITORIO.md` y consultar `docs/ENTORNO.md` antes de compilar o abrir la VM.
+10. **Ubicación del código del IDE** *(decisión propuesta por Lisa, pendiente del OK de jorge)*: vivirá en este mismo repositorio (`tesla963/openxtalk-haiku-base`), rama **`haiku-ide`**, carpeta **`ide-haiku/`** (junto con `oxt_ide_bridge.h`, misma licencia GPLv3). El repo viejo `openxtalk-haiku` queda archivado.
+11. **Protocolo de repositorio**: seguir `plan/docs/PROTOCOLO-REPOSITORIO.md` y consultar `plan/docs/ENTORNO.md` y `plan/docs/DECISIONES.md` antes de compilar o abrir la VM. Antes de escribir código del IDE, leer `plan/docs/gui/23-LECCIONES-VERIFICADAS.md` y `plan/docs/gui/MVP-BASE-MINIMA.md`.
 
 ## 5 · Herramientas de coordinación
 

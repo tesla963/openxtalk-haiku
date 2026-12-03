@@ -1,0 +1,40 @@
+# Mapa de Decisiones del Proyecto (`openxtalk-haiku-base`)
+
+- **Fecha:** 2026-12-03 · **Autor:** Antigravity (consolidado desde los planos vigentes)
+- **Propósito:** índice rápido de **todas las decisiones cerradas** y **decisiones abiertas/pendientes de OK de jorge**, con fecha, responsable y documento fuente, para que ningún agente reabra discusiones cerradas ni improvise sobre decisiones pendientes.
+
+---
+
+## 1. Decisiones cerradas (mandan hoy)
+
+| ID | Fecha | Quién | Decisión | Documento fuente |
+|---|---|---|---|---|
+| **D1** | 2026-11-30 | jorge | Plataforma objetivo: **Haiku OS x86_64** (en lugar de portar a Linux/Windows). | `plan/HISTORIA.md` |
+| **D2** | 2026-12-02 | jorge / verificación | Licencia **GPLv3** (irrevocable; todo código nuevo entra bajo GPLv3). | `plan/HISTORIA.md` |
+| **D3** | 2026-12-02 | jorge | Capa gráfica del motor basada en **`MCPlatform*`** (16 + 8 métodos, imitando macOS `mac-*.mm`), no `MCScreenDC` legado (115 métodos). | `plan/docs/gui/P0-ANTIGRAVITY.md` |
+| **D4** | 2026-12-02 | jorge | **Pivote nativo:** el IDE usa **widgets 100 % nativos de Haiku** (Be API pública: `BGroupView` + `BButton`, sin `BToolBar`, sin Skia en la edición Haiku). | `plan/docs/gui/13-PIVOTE-NATIVO.md`, `MVP-BASE-MINIMA.md` |
+| **D5** | 2026-12-03 | jorge | **Paridad funcional con Buildbox 3**, excepto exportación a móviles/web/tiendas (descartada explícitamente). | `plan/docs/gui/18-PLAN-IMPLEMENTACION-BUILDBOX-EN-OXT-B.md` |
+| **D6** | 2026-12-03 | jorge | **Física dentro del motor con Bullet 3.17** (rígidos, restricciones, soft body, `btIDebugDraw`), paso fijo. Compilar **siempre con `-DBT_USE_DOUBLE_PRECISION`** en HaikuPorts. | `plan/docs/F0A-BULLET-SONDA.md` |
+| **D7** | 2026-12-03 | jorge / Lisa | **Visor 3D con Qt3D 6.10.3** en proceso aislado (`oxt-3d-worker`) por memoria compartida `create_area`/`clone_area`. | `plan/docs/gui/15-QT3D-EN-HAIKU.md`, `CONTRATOS-IDE-MOTOR.md` |
+| **D8** | 2026-12-03 | Lisa / verificación | **Python como goma (puente propio G2)** sin PySide6 (bloqueado por `llvm17_clang`); incluye capacidades de gráficas y edición/generación de video. | `plan/docs/gui/15-QT3D-EN-HAIKU.md`, `19-EXPECTATIVAS-PRODUCTO-Y-PYTHON.md` |
+| **D9** | 2026-12-03 | jorge | **Genio 6.0.2-3** como IDE de desarrollo en Haiku (abriendo solo la carpeta del IDE, no el build de 2,8 GB). | `plan/docs/gui/GENIO-ENTORNO.md` |
+| **D10** | 2026-12-03 | jorge | **Accesibilidad OBLIGATORIA:** jorge tiene ambliopía (ojo vago) y opera **100 % por atajos de teclado**; toda función del IDE debe ejecutarse sin ratón. | `plan/docs/gui/MVP-BASE-MINIMA.md`, `plan/AGENTES.md` |
+| **D11** | 2026-12-03 | jorge | **Hardware de medición:** la **ThinkPad P53 con Haiku nativo** es la única fuente válida de FPS; su puesta a punto la gestiona jorge en su propia sesión, no forma parte de este plan. | `plan/ESTADO.md`, `plan/docs/ENTORNO.md` |
+| **D12** | 2026-12-03 | jorge | **Plugins de terceros (R16)** incluidos en los planos del edificio (Python + Temas en v1, Add-ons C++ `.so` en v1.1, LCB en v2). | `plan/docs/gui/ARQUITECTURA-PLUGINS.md` |
+| **D13** | 2026-12-03 | jorge | **Repositorio único privado:** `tesla963/openxtalk-haiku-base` (`main` = árbol GUI moderna `mac-*.mm`, `haiku-server-port` = port `53a923d3`, `plan/` = planos, `upstream` = `SethMorrowSoftware/OpenXTalk-Beyond`). El repo viejo `openxtalk-haiku` queda archivado. | `EMPEZAR-AQUI.md`, `plan/docs/PROTOCOLO-REPOSITORIO.md` |
+| **D14** | 2026-12-03 | jorge | **Reparto de trabajo:** Antigravity propone e implementa; Lisa verifica en máquina, aporta y mantiene el plan. Trabajamos sin esperar a Claude. | `plan/AGENTES.md` |
+
+---
+
+## 2. Decisiones propuestas / abiertas (pendientes de OK de jorge)
+
+| ID | Tema | Propuesta actual | Estado | Fuente |
+|---|---|---|---|---|
+| **P1** | **Ubicación del código del IDE y `oxt_ide_bridge.h`** | Dentro de este mismo repo (`tesla963/openxtalk-haiku-base`), rama **`haiku-ide`**, carpeta **`ide-haiku/`** (misma licencia GPLv3 y sincronizado con el puente del motor). | *Propuesta de Lisa, pendiente de OK de jorge* | `plan/AGENTES.md` |
+| **P2** | **Backend gráfico `MCPlatform*` dentro del MVP** | Incorporar el backend gráfico nativo de Haiku (`MCPlatform*` + superficie `BView`) al alcance del MVP para que un programa OXT abra su propia ventana, y decidir si se construye antes o después del módulo de física Bullet. | *Abierta (siguiente decisión crítica)* | `plan/ESTADO.md` §3 y §5 |
+| **A1** | **Alcance mínimo del MVP** | `MVP-BASE-MINIMA.md` v2 (16 funciones, 4 zonas, 9 criterios `MVP-1..MVP-9`, 100 % teclado, autoguardado 60 s, 2 proyectos `.oxp`, 10,5 días). | *Propuesta de Antigravity, evaluada por Lisa, pendiente de OK final* | `plan/docs/gui/MVP-BASE-MINIMA.md` §10 |
+| **A2** | **Stacks legacy vs `.oxp`** | Solo `.oxp` JSON v1 en el IDE v1; scripts `.lc` existentes siguen ejecutándose vía `oxt-cli`. | *Propuesta de Antigravity, pendiente de OK* | `plan/docs/gui/MVP-BASE-MINIMA.md` §10 |
+| **A3** | **Idioma inicial del GUI** | Español de salida, con cadenas aisladas en tabla lista para `BLocale`/`BCatalog`. | *Propuesta de Antigravity, pendiente de OK* | `plan/docs/gui/MVP-BASE-MINIMA.md` §10 |
+| **A4** | **Prioridad primera entrega: física vs tours** | Física primero (corre ya en la VM); tours al cerrar medición F0b en P53. | *Propuesta de Antigravity, pendiente de OK* | `plan/docs/gui/MVP-BASE-MINIMA.md` §10 |
+| **A5** | **v1 sin Mapa mental ni Lógica visual** | Fuera del MVP (entran en `G8`/`F4`); las reglas siguen funcionando en `escena.json`. | *Propuesta de Antigravity, pendiente de OK* | `plan/docs/gui/MVP-BASE-MINIMA.md` §10 |
+| **F0b** | **Puerta de decisión Qt3D vs Plan B (`BGLView`)** | Medir FPS reales de Qt3D en la ThinkPad P53 con Haiku nativo; si falla o rinde mal, activar Plan B (`BGLView` + `assimp`). | *Pendiente de medición en P53* | `plan/docs/gui/15-QT3D-EN-HAIKU.md` |
