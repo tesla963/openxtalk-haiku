@@ -2,7 +2,9 @@
 
 - **Fecha:** 2026-12-03 · **Autor:** Antigravity (respuesta a `plan/docs/EXPEDIENTE-BLENDER-MODERNO-HAIKU.md`)
 - **Rama:** `plan/blender-42-haiku`
-- **Base verificada (P0 de Lisa):** Haiku OS entrega **OpenGL 4.5 (Compatibility Profile) Mesa 22.0.5**, GLSL **4.50**, `llvmpipe`, 295 extensiones (`ARB_compute_shader`, `ARB_texture_storage`, `ARB_framebuffer_object`, `ARB_draw_instanced`). La barrera OpenGL 4.3 de Blender 4.2 LTS **está superada**.
+- **Base verificada:**
+  - **P0 (Lisa):** Haiku OS entrega **OpenGL 4.5 (Compatibility Profile) Mesa 22.0.5**, GLSL **4.50**, `llvmpipe`, 295 extensiones (`ARB_compute_shader`, `ARB_texture_storage`, `ARB_framebuffer_object`, `ARB_draw_instanced`). La barrera OpenGL 4.3 de Blender 4.2 LTS **está superada**.
+  - **Fork público:** `https://github.com/tesla963/blender-haiku` (rama base `blender-v4.2-release`, rama de trabajo **`haiku-4.2`**, prefijo de commits **`haiku: `**). Cada fila de P1 está verificada **línea por línea contra el árbol real de `blender-v4.2-release`** en `~/.hermes/work/blender-haiku`.
 - **Regla respetada:** este documento entrega **P1, P2, el plan de P3 (sin ejecutarlo aún)** y **P4**. Cero dependencias de macOS.
 
 ---
@@ -13,19 +15,19 @@ Inspeccionados directamente desde `haikuports/haikuports` (`media-gfx/blender/bl
 
 > **Hallazgo clave:** `blender3-3.3.21.patchset` **NO tiene ningún parche en GHOST**. HaikuPorts compila directamente con `-DWITH_GHOST_SDL=ON` sobre `libsdl2` sin tocar GHOST.
 
-| # | Archivo tocado en `blender3-3.3.21.patchset` | Qué resuelve exactamente | Estado en Blender 4.2 LTS |
+| # | Archivo tocado en `blender3-3.3.21.patchset` | Verificación literal en `blender-v4.2-release` | Estado en Blender 4.2 LTS |
 |---:|---|---|---|
-| 1 | `extern/wcwidth/wcwidth.h` | Añade `defined(__HAIKU__)` para `typedef unsigned int char32_t` en C puro. | **reutilizable** *(verificar si Haiku beta6 ya provee `<uchar.h>`; si no, se aplica tal cual)* |
-| 2 | `source/blender/blenlib/BLI_threads.h` | Añade `defined(__HAIKU__)` para mapear `ThreadLocal` a `pthread_key_t`. | **reutilizable / verificar** *(4.2 migró parte de TLS a `thread_local` de C++11; conservar si el macro sigue existiendo)* |
-| 3 | `source/blender/windowmanager/intern/wm_platform_support.c` | Envuelve `WM_platform_support_perform_checks()` con `#ifndef __HAIKU__` para evitar el diálogo bloqueante de driver GPU sobre `llvmpipe`. | **reescribir** *(en 4.2 el archivo fue renombrado a `.cc`: `wm_platform_support.cc`; mismo cambio de 2 líneas)* |
-| 4 | `build_files/cmake/platform/platform_unix.cmake` | En `if(HAIKU)` añade `-liconv -licuuc -licui18n` junto a `-lnetwork`. | **reutilizable** *(bloque `if(HAIKU)` ya existe en upstream)* |
-| 5 | `source/blender/blenlib/intern/uuid.cc` | Añade `defined(__HAIKU__)` para usar `clock_gettime` en vez de `timespec_get()`. | **reutilizable** *(o **sobra** si Haiku beta6 ya exporta `timespec_get`; trivial de verificar en P3)* |
-| 6 | `build_files/cmake/Modules/FindOpenEXR.cmake` | Cambia componente `OpenEXRCore` por `Imath`. | **sobra / reescribir** *(Blender 4.2 tiene `FindImath.cmake` separado; se apunta a `openexr3.2_devel`)* |
-| 7 | `intern/opencolorio/ocio_impl_glsl.cc` | Añade parámetro `_textureDim` a `shader_desc->getTexture()` para OCIO 2.3. | **sobra** *(Blender 4.2 soporta OpenColorIO 2.3 nativamente)* |
-| 8 | `extern/audaspace/CMakeLists.txt` | Sube `cmake_minimum_required(VERSION 3.0)` a `3.5`. | **sobra** *(Blender 4.2 ya usa CMake moderno)* |
-| 9 | `intern/libmv/libmv/numeric/numeric.h` | Añade `#include <assert.h>` faltante con GCC 15. | **reutilizable** *(GCC 15.3.0 en Haiku)* |
+| 1 | `extern/wcwidth/wcwidth.h` | **L24:** `#  if defined(__APPLE__) \|\| defined(__NetBSD__) \|\| defined(__OpenBSD__)` (sigue sin `__HAIKU__`) | **reutilizable** (1 línea) |
+| 2 | `source/blender/blenlib/BLI_threads.h` | **L181–182:** `#if defined(__APPLE__)` / `#define ThreadLocal(type) pthread_key_t` (sigue sin `__HAIKU__`) | **reutilizable** (1 línea) |
+| 3 | `source/blender/windowmanager/intern/wm_platform_support.c` | Archivo `.c` **no existe**; renombrado a **`wm_platform_support.cc:L96`** (`bool WM_platform_support_perform_checks()`) | **reescribir** (2 líneas `#ifndef __HAIKU__` en `.cc`) |
+| 4 | `build_files/cmake/platform/platform_unix.cmake` | **L641–642:** `if(HAIKU)` / `list(APPEND PLATFORM_LINKLIBS -lnetwork)` (sigue sin `-liconv -licuuc -licui18n`) | **reutilizable** (1 línea) |
+| 5 | `source/blender/blenlib/intern/uuid.cc` | **L34:** `#ifdef __APPLE__` (usa `clock_gettime` en vez de `timespec_get`) | **reutilizable** (1 línea) |
+| 6 | `build_files/cmake/Modules/FindOpenEXR.cmake` | **L90–104:** ya incluye tanto `OpenEXRCore` (L95) como `Imath` (L104) nativamente | **sobra** |
+| 7 | `intern/opencolorio/ocio_impl_glsl.cc` | **L352–356:** ya usa `GpuShaderDesc::TextureDimensions` nativamente | **sobra** |
+| 8 | `extern/audaspace/CMakeLists.txt` | **L17:** ya declara `cmake_minimum_required(VERSION 3.10)` | **sobra** |
+| 9 | `intern/libmv/libmv/numeric/numeric.h` | 496 líneas, **0** `#include <assert.h>` / `<cassert>` | **reutilizable** (1 línea para GCC 15.3.0) |
 
-**Resumen P1:** de 9 archivos, **4 son reutilizables directos**, **2 requieren ajuste menor (renombre `.cc` / `FindImath`)** y **3 sobran**. Además, en `blender3-3.3.21.recipe` se compilaba con `-std=c++11` y `-DWITH_TBB=OFF`; en **Blender 4.2 LTS** ambos cambian obligatoriamente a **C++17** y **`-DWITH_TBB=ON`** (usando `tbb_devel` 2022.3.0 ya presente en HaikuPorts).
+**Resumen P1 verificado sobre el árbol real `blender-v4.2-release`:** de 9 archivos, **5 son reutilizables directos (1 línea c/u)**, **1 se adapta por renombre `.c`→`.cc` (`wm_platform_support.cc`)** y **3 sobran por completo**. Total estimado del parche base inicial: **~15 líneas** (todo con commits `haiku: ` en la rama `haiku-4.2` de `tesla963/blender-haiku`).
 
 ---
 
@@ -55,7 +57,7 @@ Verificado en vivo con `pkgman search` en la VM de Haiku OS y `gh api` sobre `ha
 | **OpenImageDenoise (OIDN)** | `-DWITH_OPENIMAGEDENOISE=OFF` | No existe en HaikuPorts y pide `ispc` |
 | **ISPC** | *(desactivado al apagar OIDN)* | No existe en HaikuPorts |
 | **Alembic (CG)** | `-DWITH_ALEMBIC=OFF` | El paquete `alembic` de HaikuPorts es el de SQLAlchemy (bases de datos), no el CG |
-| **Embree 4** *(ver nota)* | `-DWITH_CYCLES_EMBREE=OFF` *(en P3 inicial)* | HaikuPorts tiene `embree` 3.12; Blender 4.2 pide Embree 4.x. Cycles CPU funciona sin Embree (con su BVH2 interno); si hace falta velocidad, se porta Embree 4 después |
+| **Embree** | `-DWITH_CYCLES_EMBREE=OFF` *(opcional en P3 inicial)* | Verificado en `platform_unix.cmake:L549`: Blender 4.2 pide `find_package(Embree 3.8.0 REQUIRED)` y HaikuPorts tiene `embree` 3.12 (`embree_devel`), así que **también puede activarse con `ON`** en cuanto pase el primer build mínimo |
 | **OpenVDB / OpenSubdiv / OSL / Collada / Hydra / Vulkan / Wayland / X11 / JACK / jemalloc / NDOF** | `-DWITH_OPENVDB=OFF -DWITH_OPENSUBDIV=OFF -DWITH_CYCLES_OSL=OFF -DWITH_OPENCOLLADA=OFF -DWITH_HYDRA=OFF -DWITH_VULKAN_BACKEND=OFF -DWITH_GHOST_WAYLAND=OFF -DWITH_GHOST_X11=OFF -DWITH_JACK=OFF -DWITH_MEM_JEMALLOC=OFF -DWITH_INPUT_NDOF=OFF` | Recorta 60 % de la superficie de fallos de enlace en P3 manteniendo modelado, cámara, materiales PBR, Cycles CPU y **exportador glTF 2.0 (`io_scene_gltf2`)** intactos |
 
 ---
