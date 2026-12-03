@@ -53,3 +53,27 @@ lo planificado sería un editor de escenas al lado del motor.
 **Criterio:** un programa xTalk de dos líneas abre una ventana de Haiku y escribe «hola».
 **Coste:** +2–3 semanas, en paralelo al editor y a la física.
 **Documento:** `plan/docs/EXPEDIENTE-BACKEND-GRAFICO.md`.
+
+
+## D-2026-12-03c · El editor de escenas es Blender, externo (no plugin)
+
+**Decisión (jorge):** la autoría de escenas se hace en **Blender, como herramienta externa**. No se construye
+editor de escenas propio ni como plugin ni como módulo.
+
+**Consecuencias:**
+- El producto en Haiku es **runtime + IDE** (ejecuta y muestra escenas), no editor visual de escenas.
+- Hace falta un **exportador de Blender** (add-on Python) que produzca el formato `.oxp` + assets, y un
+  **importador** en el IDE que lo valide y lo cargue.
+- Se caen del plan: timeline propio, mapa de nodos, inspector de escena (el mayor coste del GUI).
+- Aceptado conscientemente: **Blender no corre en Haiku**; la autoría ocurre fuera y el resultado viaja al Haiku.
+
+**Pendiente de diseño:** `plan/docs/PIPELINE-BLENDER-OXP.md` (encargado a Antigravity).
+
+
+## D-2026-12-03d · Dos niveles de plugin (aprobado)
+
+**Decisión (jorge):** se distinguen y se aceptan dos niveles:
+1. **Plugin de terceros** — aislado, con manifiesto y permisos, no puede tumbar el IDE.
+2. **Módulo de primera parte** — empaquetado con el producto, de confianza, misma API pública.
+
+Ambos usan la misma API de extensión; la diferencia es el nivel de confianza y de permisos.
