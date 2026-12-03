@@ -1,6 +1,6 @@
 # Copyright (C) 2026 OpenXTalk-Beyond Haiku Contributors.
 # Licensed under GNU GPL v3.
-"""Scene validator for Blender 5.3 -> OpenXTalk-Beyond (.oxp v1)."""
+"""Scene validator for Blender 3.3 (Haiku OS) -> OpenXTalk-Beyond (.oxp v1)."""
 
 import os
 from dataclasses import dataclass, field

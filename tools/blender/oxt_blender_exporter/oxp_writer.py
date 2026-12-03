@@ -1,6 +1,6 @@
 # Copyright (C) 2026 OpenXTalk-Beyond Haiku Contributors.
 # Licensed under GNU GPL v3.
-"""Exporter from Blender 5.3 scene to OpenXTalk-Beyond .oxp v1 + glTF 2.0 (.glb)."""
+"""Exporter from Blender 3.3 (Haiku OS) scene to OpenXTalk-Beyond .oxp v1 + glTF 2.0 (.glb)."""
 
 import json
 import math
@@ -245,14 +245,22 @@ def export_oxp(context, out_dir: str) -> Tuple[ValidationReport, str]:
     glb_rel = f"mallas/{scene_id}.glb"
     glb_abs = os.path.join(out_dir, glb_rel)
 
-    bpy.ops.export_scene.gltf(
-        filepath=glb_abs,
-        export_format="GLB",
-        export_yup=True,
-        export_apply=True,
-        export_cameras=True,
-        export_lights=True,
-    )
+    if hasattr(bpy.ops.export_scene, "gltf"):
+        bpy.ops.export_scene.gltf(
+            filepath=glb_abs,
+            export_format="GLB",
+            export_yup=True,
+            export_apply=True,
+            export_cameras=True,
+            export_lights=True,
+        )
+    else:
+        report.add_warning(
+            scene.name,
+            "OXP_WARN_NO_GLTF_OP",
+            "bpy.ops.export_scene.gltf no disponible en esta compilacion de blender3.",
+            "Activar add-on io_scene_gltf2 en Haiku o usar Plan B (escritor glTF 2.0 puro en Python / assimp en Haiku).",
+        )
 
     project_doc, scene_doc = build_oxp_documents(scene, glb_rel, blend_dir=blend_dir, media_out_dir=media_dir)
 

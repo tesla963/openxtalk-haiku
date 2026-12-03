@@ -1,10 +1,10 @@
 # Copyright (C) 2026 OpenXTalk-Beyond Haiku Contributors.
 # Licensed under GNU GPL v3.
-"""Headless CLI exporter for Blender 5.3:
+"""Headless CLI exporter for Blender 3.3.x (Haiku OS, package blender3):
 
-Usage:
+Usage (inside Haiku OS):
   blender -b sample.blend --python export.py
-  blender -b sample.blend --python export.py -- --out /path/to/scene.oxp
+  blender -b sample.blend --python export.py -- --out /boot/home/proyectos/escena.oxp
 """
 
 import argparse

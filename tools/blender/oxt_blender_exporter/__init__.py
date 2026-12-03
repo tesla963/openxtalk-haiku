@@ -1,14 +1,14 @@
 # Copyright (C) 2026 OpenXTalk-Beyond Haiku Contributors.
 # Licensed under GNU GPL v3.
-"""Blender 5.3 Add-on: Export scenes to OpenXTalk-Beyond (.oxp v1 + glTF 2.0 .glb)."""
+"""Blender 3.3 (Haiku OS) Add-on: Export scenes to OpenXTalk-Beyond (.oxp v1 + glTF 2.0 .glb)."""
 
 bl_info = {
     "name": "OpenXTalk-Beyond Scene Exporter (.oxp)",
     "author": "OpenXTalk-Beyond Haiku Contributors",
     "version": (0, 1, 0),
-    "blender": (5, 3, 0),
+    "blender": (3, 3, 0),
     "location": "File > Export > OpenXTalk Scene (.oxp) & 3D View > Sidebar > OpenXTalk",
-    "description": "Exports Blender scenes to glTF 2.0 (.glb, Y-up) + OpenXTalk-Beyond .oxp JSON v1 sidecar",
+    "description": "Exports Blender 3.3 (Haiku OS) scenes to glTF 2.0 (.glb, Y-up) + OpenXTalk-Beyond .oxp JSON v1 sidecar",
     "category": "Import-Export",
 }
 
