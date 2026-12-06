@@ -630,7 +630,7 @@ jobs:
           name: prebuilt-libraries-win-x86_64
           path: prebuilt/packaged/*.tar.bz2
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           # The archives are compressed already
           compression-level: 0
 
@@ -927,7 +927,7 @@ jobs:
           name: release-inventory-win-x86_64
           path: ${{ runner.temp }}/inventory
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       - name: Editor theme preferences and downgrade compatibility
         timeout-minutes: 5
@@ -994,7 +994,7 @@ jobs:
             !dist/stage
             !dist/stage/**
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           # The files are compressed already
           compression-level: 0
 
@@ -1638,7 +1638,7 @@ jobs:
           name: OXT-Beyond-win-x86-bin
           path: OXT-Beyond-win-x86-bin.zip
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           compression-level: 0
 
       - name: Upload the debug symbols
@@ -1647,7 +1647,7 @@ jobs:
           name: OXT-Beyond-win-x86-symbols
           path: OXT-Beyond-win-x86-symbols.zip
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           compression-level: 0
 
       # The build output's development engine, headless: the script engine,

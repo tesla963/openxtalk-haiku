@@ -686,7 +686,7 @@ jobs:
           name: OXT-Beyond-linux-${{ matrix.arch }}-bin
           path: OXT-Beyond-linux-${{ matrix.arch }}-bin.tar.xz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           # The tarball is compressed already
           compression-level: 0
 
@@ -696,7 +696,7 @@ jobs:
           name: OXT-Beyond-linux-${{ matrix.arch }}-symbols
           path: OXT-Beyond-linux-${{ matrix.arch }}-symbols.tar.xz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           # The tarball is compressed already
           compression-level: 0
 
@@ -964,7 +964,7 @@ jobs:
           name: OXT-Beyond-linux-x86-bin
           path: OXT-Beyond-linux-x86-bin.tar.xz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           compression-level: 0
 
       - name: Upload the debug symbols
@@ -973,7 +973,7 @@ jobs:
           name: OXT-Beyond-linux-x86-symbols
           path: OXT-Beyond-linux-x86-symbols.tar.xz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           compression-level: 0
 
       - name: IDE compile check (repository)
@@ -2251,7 +2251,7 @@ jobs:
           name: release-inventory-linux-${{ matrix.arch }}
           path: ${{ runner.temp }}/inventory
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       # ldd over every ELF file of the package (engine, externals,
       # CEF and its helpers on x86_64, toolchain, extension libraries):
@@ -2423,7 +2423,7 @@ jobs:
           name: OXT-Beyond-linux-${{ matrix.arch }}
           path: dist/*
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           # The files are compressed already
           compression-level: 0
 

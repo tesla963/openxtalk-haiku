@@ -567,7 +567,7 @@ jobs:
           name: OXT-Beyond-mac-${{ matrix.arch }}-bin
           path: OXT-Beyond-mac-${{ matrix.arch }}-bin.tar.xz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           # The tarball is compressed already
           compression-level: 0
 
@@ -577,7 +577,7 @@ jobs:
           name: OXT-Beyond-mac-${{ matrix.arch }}-symbols
           path: OXT-Beyond-mac-${{ matrix.arch }}-symbols.tar.xz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           # The tarball is compressed already
           compression-level: 0
 
@@ -931,7 +931,7 @@ jobs:
           name: OXT-Beyond-mac-universal
           path: ${{ runner.temp }}/dist/*
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           # The files are compressed already
           compression-level: 0
 
@@ -947,7 +947,7 @@ jobs:
             ${{ runner.temp }}/dist/*-server.zip
             ${{ runner.temp }}/dist/SHA256SUMS
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
           compression-level: 0
 
       # The zip must give the same, still valid, app as the one staged and
@@ -1151,7 +1151,7 @@ jobs:
           name: release-inventory-mac-universal
           path: ${{ runner.temp }}/inventory
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       - name: IDE compile check
         timeout-minutes: 20
