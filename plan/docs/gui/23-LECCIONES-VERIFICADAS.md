@@ -57,3 +57,13 @@ Ruta: `/boot/home/config/non-packaged/bin/oxt-cli`.
 ## 6 · La regla de oro de las mediciones
 
 **Ningún número de la VM sirve para rendimiento.** La VM emula x86 sobre ARM (~31× más lenta, sin GPU). Sirve —y sirvió— para verificar **corrección** (física, enlaces, compilación) y para probar Genio. Para FPS y para el visor, la cifra válida es de hardware real.
+
+## 7 · Tres creencias falsas que reaparecen al proponer herramientas (2026-12-05)
+
+| Creencia | Realidad verificada |
+|---|---|
+| «Skia no está en HaikuPorts: hay que portarla» | **Falso.** Está **vendorizada** en `thirdparty/libskia/` (20 MB) y **ya compiló**: `libskia` + `libGraphics`, 1.361 objetos, 34 `.a` (muro 7). No se porta. Por D4 sale del render final en F2. |
+| «La capa de plataforma se escribe como `dsklnx.cpp`/`lnxdc.cpp`» | **Falso.** El molde es `mac-*.mm` (`MCPlatform*`, 16 + 8 virtuales); `MCScreenDC` legado tiene 115 y no se toca. `engine/src/haiku/` ya tiene `haiku-window.cpp`, `haiku-surface.cpp` y `haiku-platform.cpp`. |
+| «ImGui sirve para inspeccionar el IDE» | **No.** Exige bucle GL/SDL2 dentro del IDE nativo y no es operable 100 % por teclado (regla de ambliopía). El inspector va en `BWindow` nativo o `oxt-cli inspect --json`. |
+
+**Regla:** antes de proponer una librería o un repositorio, `ls` del árbol y lectura de `DECISIONES.md`. Una propuesta externa no conoce lo ya medido.

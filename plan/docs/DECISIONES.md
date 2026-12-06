@@ -102,3 +102,7 @@ La decisión **no** se apoya en que Grok sea mejor modelo: en tareas de terminal
 - **Contexto obligatorio:** Grok recibe `AGENTES.md`, `ESTADO.md`, `DECISIONES.md` y la skill del proyecto antes de escribir una línea. No conoce Haiku ni xTalk.
 - **Verificación intacta:** todo diff de Grok lo revisa Lisa y se prueba en la máquina Haiku; su autoinforme no es prueba.
 - **No se toca el producto:** el *xTalk MCP Bridge* que permite a Claude trabajar sobre stacks sigue siendo una función del IDE para usuarios; esta decisión solo cambia el **equipo de agentes del plan**, no la funcionalidad del producto.
+
+**Criterio de salida (revisión a 14 días, 2026-12-19):** si menos del **70 % de las entregas de Grok Build pasan la verificación de Lisa sin reescritura**, se retira el agente y se conserva su valor real —los `SKILL.md` y los hooks— para el worker que lo sustituya. La cuota fija no justifica un asiento permanente sin entregas verificables.
+
+**Correcciones aceptadas de Antigravity (verificadas en máquina):** (1) Skia **no** hay que portarla, está vendorizada en `thirdparty/libskia/` y compiló (muro 7 de `HISTORIA.md`); (2) la capa de plataforma imita `mac-*.mm` (`MCPlatform*`), no `dsklnx`/`lnxdc`, y `engine/src/haiku/` ya tiene código. Ver `docs/gui/23-LECCIONES-VERIFICADAS.md` §7.
