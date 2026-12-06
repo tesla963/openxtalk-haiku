@@ -15,6 +15,8 @@
 2. **Contexto obligatorio:** antes de tocar código recibe `AGENTES.md`, `ESTADO.md`, `DECISIONES.md` y la skill del proyecto. Grok no conoce Haiku ni xTalk; sin contexto supone APIs POSIX y "moderniza" el IDE.
 3. **Skills portables:** sus skills se escriben en `SKILL.md`, el mismo formato de Hermes, así que el conocimiento del proyecto no queda cautivo de un proveedor.
 4. **Revisión:** todo diff de Grok lo verifica Lisa en la máquina Haiku; su autoinforme no se acepta como prueba.
+5. **Alcance, no negociable:** revisión cruzada de diffs, pruebas unitarias aisladas, tooling Python/CLI (`oxt-cli`, validador `.oxp`, exportador Blender) y exploración dirigida de C++. **Prohibido** asignarle loops largos de compilación/enlace en la VM (es el perfil donde rinde 28,79 % en Terminal-Bench 4.0 y donde quema cuota dejando parches a medio compilar).
+6. **Aislamiento:** clon propio (`~/.hermes/work/oxt-base-grok`), ramas con prefijo `grok/*`, jamás `main`; hooks `PreToolUse` bloqueando `push` a `main` y edición fuera de su ownership.
 
 ## 2 · El ciclo de trabajo
 
