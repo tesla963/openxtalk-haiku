@@ -1,0 +1,383 @@
+STARTED
+INFO platform Linux Linux 7.0.0-1018-aws x86_64
+INFO version 9.7.1-BeyondEngine 25923
+INFO screenRect 0,0,1440,900
+INFO openStacks revTools | oxt_ui_tour | revMenuBar
+INFO tools look at start ""
+INFO systemAppearance light
+STEP appearance ok
+SHOT 00-screen-start.png 0,0,1440,900
+STEP screen ok
+INFO 01-tools stack revTools rect 13,104,108,646 effective 13,104,108,646 title "Tools"
+SHOT 01-tools.png 13,104,108,646
+STEP tools ok
+INFO tooltip com.livecode.tool.Pointer: Pointer Tool - Select and edit objects
+SHOT 02-tooltip-tools.png 41,101,501,261
+STEP tooltip-tools ok
+INFO hover com.livecode.interface.classic.RectangleGraphic: 0,0,0
+SHOT 02-hover-tools.png 0,418,449,578
+STEP hover-tools ok
+INFO tools-vector classic: Line chose the graphic tool with a line template; the light at 48,376,68,396 and the tile at 48,376,68,396
+INFO tools-vector classic: Polygon chose the graphic tool with a polygon template; the light at 27,376,47,396 and the tile at 27,376,47,396
+INFO tools-vector classic: Curve chose the graphic tool with a curve template; the light at 6,376,26,396 and the tile at 6,376,26,396
+INFO tools-vector classic: Line chose the graphic tool with a line template; the light at 48,376,68,396 and the tile at 48,376,68,396
+INFO 01b-tools-vector-classic stack revTools rect 13,104,108,646 effective 13,104,108,646 title "Tools"
+SHOT 01b-tools-vector-classic.png 13,104,108,646
+INFO tools-modern rect 10,104,270,892 resizable true
+INFO tools-vector modern: Line chose the graphic tool with a line template; the light at 80,614,111,644 and the tile at 80,614,111,644
+INFO tools-vector modern: Polygon chose the graphic tool with a polygon template; the light at 45,614,76,644 and the tile at 45,614,76,644
+INFO tools-vector modern: Curve chose the graphic tool with a curve template; the light at 10,614,41,644 and the tile at 10,614,41,644
+INFO tools-vector modern: Line chose the graphic tool with a line template; the light at 80,614,111,644 and the tile at 80,614,111,644
+INFO 01b-tools-vector-modern stack revTools rect 10,104,270,892 effective 10,104,270,892 title "Tools"
+SHOT 01b-tools-vector-modern.png 10,104,270,892
+STEP tools-vector ok
+INFO tools-modern rect 10,104,130,892 resizable true
+INFO 01-tools-modern stack revTools rect 10,104,130,892 effective 10,104,130,892 title "Tools"
+SHOT 01-tools-modern.png 10,104,130,892
+STEP tools-modern ok
+INFO tools-modern rect 10,104,350,892 resizable true
+INFO 01-tools-modern-wide stack revTools rect 10,104,350,892 effective 10,104,350,892 title "Tools"
+SHOT 01-tools-modern-wide.png 10,104,350,892
+STEP tools-modern-wide ok
+INFO tools-modern rect 10,104,390,892 resizable true
+INFO 01-tools-modern-names stack revTools rect 10,104,390,892 effective 10,104,390,892 title "Tools"
+SHOT 01-tools-modern-names.png 10,104,390,892
+INFO 01-tools-modern-names-tools stack revTools rect 10,104,390,892 effective 10,104,390,892 title "Tools"
+SHOT 01-tools-modern-names-tools.png 10,104,390,892
+STEP tools-modern-names ok
+INFO tools-modern rect 10,104,130,892 resizable true
+INFO tools-modern-large true rect 10,104,178,892
+INFO 01-tools-modern-large stack revTools rect 10,104,178,892 effective 10,104,178,892 title "Tools"
+SHOT 01-tools-modern-large.png 10,104,178,892
+STEP tools-modern-large ok
+INFO tools-modern-check: shapes FivePointStar,OvalGraphic,Arrow,TenPointStar,RectangleGraphic,RegularGraphic,RoundRectGraphic,SpeechBubble; vector tools CurveGraphic,PolygonGraphic,LineGraphic
+INFO tools-modern rect 10,104,130,892 resizable true
+INFO tools-modern-check: 127 checks, 0 failed
+STEP tools-modern-check ok
+INFO tools-modern rect 10,104,130,892 resizable true
+INFO tools-modern-sizes: 43 checks, 0 failed
+STEP tools-modern-sizes ok
+INFO tools-modern rect 10,120,270,892 resizable true
+INFO tools-modern-use: a section shown in 245 ms
+INFO tools-modern-use: 32 checks, 0 failed
+STEP tools-modern-use ok
+INFO tools-modern rect 10,206,270,892 resizable true
+INFO 01-tools-modern-pictures stack revTools rect 10,206,270,892 effective 10,206,270,892 title "Tools"
+SHOT 01-tools-modern-pictures.png 10,206,270,892
+INFO 01-tools-modern-drawn stack revTools rect 10,206,270,892 effective 10,206,270,892 title "Tools"
+SHOT 01-tools-modern-drawn.png 10,206,270,892
+INFO tools-modern-drawn: 54 checks, 0 failed
+STEP tools-modern-drawn ok
+INFO tools-modern rect 10,206,130,892 resizable true
+INFO tools-modern-switch: 10 checks, 0 failed
+STEP tools-modern-switch ok
+INFO 01-tools-modern-default stack revTools rect 10,206,210,892 effective 10,206,210,892 title "Tools"
+SHOT 01-tools-modern-default.png 10,206,210,892
+INFO tools-modern-default: 10 checks, 0 failed
+STEP tools-modern-default ok
+INFO tools-modern rect 10,206,130,892 resizable true
+INFO 01-tools-widget-install stack revTools rect 10,206,130,892 effective 10,206,130,892 title "Tools"
+SHOT 01-tools-widget-install.png 10,206,130,892
+INFO tools-widget-install: 14 checks, 0 failed
+STEP tools-widget-install ok
+INFO tools-modern rect 10,119,130,892 resizable true
+INFO 01-tools-widget-builder stack revTools rect 10,119,130,892 effective 10,119,130,892 title "Tools"
+SHOT 01-tools-widget-builder.png 10,119,130,892
+INFO tools-widget-builder: 8 checks, 0 failed
+STEP tools-widget-builder ok
+INFO 03-menubar stack revMenuBar rect 0,0,999,75 effective 0,0,999,75 title "OXT-Beyond 0.2.8-dp.3"
+SHOT 03-menubar.png 0,0,999,75
+STEP menubar ok
+INFO 03-menubar-modern stack revMenuBar rect 0,0,999,75 effective 0,0,999,75 title "OXT-Beyond 0.2.8-dp.3"
+SHOT 03-menubar-modern.png 0,0,999,75
+INFO 03-menubar-modern-on stack revMenuBar rect 0,0,999,75 effective 0,0,999,75 title "OXT-Beyond 0.2.8-dp.3"
+SHOT 03-menubar-modern-on.png 0,0,999,75
+INFO 03-menubar-classic stack revMenuBar rect 0,0,999,75 effective 0,0,999,75 title "OXT-Beyond 0.2.8-dp.3"
+SHOT 03-menubar-classic.png 0,0,999,75
+INFO menubar-modern: 112 checks, 0 failed
+STEP menubar-modern ok
+INFO menubar-mac: the IDE keeps stacks from under its menu bar on macOS only
+STEP menubar-mac ok
+SHOT 03b-menu-marks.png 600,400,900,640
+SHOT 03c-menu-no-marks.png 600,400,900,640
+INFO menu-marks: the theme's colour: the submenu's name moved at 62,110,123,120, not a mark (the menu without marks has text there)
+INFO menu-marks: the theme's colour: a mark at 47,71,53,77, 21 pixels, which differ from the menu by 232 in luma
+INFO menu-marks: the theme's colour: a mark at 193,111,196,118, 20 pixels, which differ from the menu by 232 in luma
+INFO menu-marks: the theme's colour: a mark at 49,92,52,95, 12 pixels, which differ from the menu by 232 in luma
+SHOT 03d-menu-marks-own-colour-1.png 600,400,900,640
+SHOT 03e-menu-no-marks-own-colour-1.png 600,400,900,640
+INFO menu-marks: the window's own colour 48,52,58: the submenu's name moved at 62,110,123,120, not a mark (the menu without marks has text there)
+INFO menu-marks: the window's own colour 48,52,58: a mark at 47,71,53,77, 21 pixels, which differ from the menu by 204 in luma
+INFO menu-marks: the window's own colour 48,52,58: a mark at 193,111,196,118, 20 pixels, which differ from the menu by 204 in luma
+INFO menu-marks: the window's own colour 48,52,58: a mark at 49,92,52,95, 12 pixels, which differ from the menu by 204 in luma
+SHOT 03d-menu-marks-own-colour-2.png 600,400,900,640
+SHOT 03e-menu-no-marks-own-colour-2.png 600,400,900,640
+INFO menu-marks: the window's own colour 236,236,236: the submenu's name moved at 62,110,123,120, not a mark (the menu without marks has text there)
+INFO menu-marks: the window's own colour 236,236,236: a mark at 47,71,53,77, 21 pixels, which differ from the menu by 236 in luma
+INFO menu-marks: the window's own colour 236,236,236: a mark at 193,111,196,118, 20 pixels, which differ from the menu by 236 in luma
+INFO menu-marks: the window's own colour 236,236,236: a mark at 49,92,52,95, 12 pixels, which differ from the menu by 236 in luma
+STEP menu-marks ok
+SHOT 03f-menu-words.png 600,400,900,640
+SHOT 03g-menu-no-words.png 600,400,900,640
+INFO menu-words: the theme's colour: an item's words, 530 pixels, differ from the menu by at most 181 in luma
+SHOT 03h-menu-words-own-colour-1.png 600,400,900,640
+SHOT 03i-menu-no-words-own-colour-1.png 600,400,900,640
+INFO menu-words: the window's own colour 48,52,58: an item's words, 527 pixels, differ from the menu by at most 204 in luma
+SHOT 03h-menu-words-own-colour-2.png 600,400,900,640
+SHOT 03i-menu-no-words-own-colour-2.png 600,400,900,640
+INFO menu-words: the window's own colour 236,236,236: an item's words, 530 pixels, differ from the menu by at most 186 in luma
+STEP menu-words ok
+SHOT 03j-menu-armed-words.png 600,400,900,640
+SHOT 03k-menu-armed-no-words.png 600,400,900,640
+INFO menu-armed-words: the theme's colour: the hilited item's words, 527 pixels, differ from the hilite by at most 124 in luma (signed, words less hilite)
+SHOT 03l-menu-armed-words-own-colour-1.png 600,400,900,640
+SHOT 03m-menu-armed-no-words-own-colour-1.png 600,400,900,640
+INFO menu-armed-words: the window's own colour 48,52,58: the hilited item's words, 527 pixels, differ from the hilite by at most 124 in luma (the theme's own by 124)
+SHOT 03l-menu-armed-words-own-colour-2.png 600,400,900,640
+SHOT 03m-menu-armed-no-words-own-colour-2.png 600,400,900,640
+INFO menu-armed-words: the window's own colour 236,236,236: the hilited item's words, 527 pixels, differ from the hilite by at most 105 in luma (the theme's own by 124)
+STEP menu-armed-words ok
+SHOT 03n-menu-submenu-marks.png 600,400,1060,640
+SHOT 03o-menu-submenu-no-marks.png 600,400,1060,640
+INFO menu-marks: a submenu under a top level with no mark: the submenu's name moved at 208,130,254,142, not a mark (the menu without marks has text there)
+INFO menu-marks: a submenu under a top level with no mark: a mark at 194,111,197,114, 12 pixels, which differ from the menu by 232 in luma
+INFO menu-marks: a submenu under a top level with no mark: a mark at 192,90,198,96, 21 pixels, which differ from the menu by 232 in luma
+INFO menu-marks: a submenu under a top level with no mark: a mark at 339,130,342,137, 20 pixels, which differ from the menu by 232 in luma
+STEP menu-submenu-marks ok
+INFO new-stack-sizes without the preference: Default Size/cmd shift N | - | Script Only Stack
+INFO new-stack-sizes with the preference: Default Size/cmd shift N | - | HVGA (320x480) | iPhone 5 viewport (320x568) | iPhone 6 viewport (375x667) | iPhone 6 Plus viewport (414x736) | VGA (640x480) | Letter paper-portrait (612x792) | Legal paper-portrait (612x1008) | WVGA (768x480) | Letter paper-landscape (792x612) | SVGA (800x600) | Legal paper-landscape (1008x612) | WSVGA (1024x600) | XGA Tablet Portrait (768x1024) | XGA (1024x768) | WXGA HDTV 16:9 (1280x720) | SXGA 5:4 (1280x1024) | WXGA HD 16:9 (1366x768) | Three Quarters of the Screen (1080x675) | - | Script Only Stack
+INFO new-stack-sizes: SVGA (800x600) made "Untitled 1" 800x600
+INFO new-stack-sizes: Three Quarters of the Screen (1080x675) made "Untitled 1" 1080x675
+STEP new-stack-sizes ok
+INFO 04-sample-stack stack OXT Tour Sample rect 220,140,700,520 effective 220,140,700,520 title ""
+SHOT 04-sample-stack.png 220,140,700,520
+STEP sample ok
+INFO tools-modern rect 10,119,130,892 resizable true
+INFO appearance-switch: 13 checks, 0 failed
+STEP appearance-switch ok
+INFO 04b-controls stack OXT Tour Controls rect 240,160,700,500 effective 240,160,700,500 title ""
+SHOT 04b-controls.png 240,160,700,500
+INFO controls: the card is 232 (the luminance of its pixels, 0 to 255)
+INFO controls: Slider differs by 109 and is drawn in rows 0,25 of 0 to 29
+INFO controls: SliderOff differs by 109 and is drawn in rows 0,25 of 0 to 29
+INFO controls: the tall standard button is drawn in rows 1,48 of 0 to 49
+INFO controls: a standard button's label differs from its face by 223, a disabled one's by 72
+INFO controls: a hilited standard button's label differs from its face by 216
+INFO controls: the right of the Option button differs from its face (223) by 172
+INFO controls: the right of the Combo button differs from its face (255) by 204
+INFO 04c-controls-window-color stack OXT Tour Controls rect 240,160,700,500 effective 240,160,700,500 title ""
+SHOT 04c-controls-window-color.png 240,160,700,500
+INFO controls: the card with the useSystemWindowColor: 232, without: 232
+INFO 04c-controls-card-color stack OXT Tour Controls rect 240,160,700,500 effective 240,160,700,500 title ""
+SHOT 04c-controls-card-color.png 240,160,700,500
+INFO controls: on a card of 60,170,90, the standard button's face is 230,230,229 (not the card's colour)
+INFO controls: on a card of 60,170,90, the tab panel's inside is 255,255,255 (not the card's colour)
+INFO controls: 15 checks, 0 failed
+STEP controls ok
+INFO title-bar oxt_tb_above: rect 40,32,360,232, effective rect 40,32,360,232, working screenRect 0,0,1440,900
+INFO title-bar oxt_tb_script: rect 0,32,320,232, effective rect 0,32,320,232, working screenRect 0,0,1440,900
+INFO title-bar oxt_tb_fine: rect 120,140,440,340, effective rect 120,140,440,340, working screenRect 0,0,1440,900
+INFO title-bar oxt_tb_plain: rect 160,-100,480,100, effective rect 160,-100,480,100, working screenRect 0,0,1440,900
+SHOT 04b-title-bar.png 0,0,1440,900
+STEP title-bar ok
+INFO card-border opened: white 255 255 255,white 255 255 255
+INFO card-border showBorder true: blue 0 0 255,blue 0 0 255
+INFO card-border threeD true: green 0 255 0,green 0 255 0
+INFO 04c-card-border stack oxt_card_border rect 360,160,680,360 effective 360,160,680,360 title ""
+SHOT 04c-card-border.png 360,160,680,360
+INFO card-border threeD false: blue 0 0 255,blue 0 0 255
+INFO card-border borderWidth 4: blue 0 0 255,white 255 255 255
+INFO card-border showBorder false: white 255 255 255,white 255 255 255
+STEP card-border ok
+INFO field-scroll 2000 lines, border 2 down to 410 by its vScroll: the same as the field drawn whole
+INFO field-scroll 2000 lines, border 2 back at the top by its vScroll: the same as before
+INFO field-scroll 2000 lines, border 2 down to 410 by the system's mouse wheel: the same as the field drawn whole
+INFO field-scroll 2000 lines, border 2 back at the top by the system's mouse wheel: the same as before
+INFO field-scroll 100 lines, border 2 down to 410 by its vScroll: the same as the field drawn whole
+INFO field-scroll 100 lines, border 2 back at the top by its vScroll: the same as before
+INFO field-scroll 2000 lines, border 0 down to 420 by its vScroll: the same as the field drawn whole
+INFO field-scroll 2000 lines, border 0 back at the top by its vScroll: the same as before
+INFO field-scroll 2000 lines, border 0 across to 50 by its hScroll: the same as the field drawn whole
+INFO field-scroll 2000 lines, border 0 back at the left by its hScroll: the same as before
+INFO field-scroll still running after 20 s; open stacks: oxt_field_scroll | OXT Tour Sample | revMenuBar | revTools | oxt_ui_tour
+SHOT zz-field-scroll-1.png 0,0,1440,900
+INFO field-scroll 2000 lines, border 2 down to 410 by its vScroll: the same as the field drawn whole
+INFO field-scroll 2000 lines, border 2 back at the top by its vScroll: the same as before
+INFO field-scroll 2000 lines, border 2 across to 50 by its hScroll: the same as the field drawn whole
+INFO field-scroll 2000 lines, border 2 back at the left by its hScroll: the same as before
+INFO 04d-field-scroll stack oxt_field_scroll rect 360,120,880,420 effective 360,120,880,420 title ""
+SHOT 04d-field-scroll.png 360,120,880,420
+STEP field-scroll ok
+INFO 04e-image-frames-question stack Answer Dialog rect 520,159,920,300 effective 520,159,920,300 title " "
+SHOT 04e-image-frames-question.png 520,159,920,300
+INFO image-frames Flip Image|Horizontal of animated: asked | Flipping an animated image keeps only the frame it is showing. Its other frames will be lost, and Undo can't bring them back. |  | image "animated": 2 frames
+INFO image-frames Rotate Image|90 of animated: asked | Rotating an animated image keeps only the frame it is showing. Its other frames will be lost, and Undo can't bring them back. |  | image "animated": 2 frames
+INFO image-frames Flip Image|Horizontal of animated: asked | Flipping an animated image keeps only the frame it is showing. Its other frames will be lost, and Undo can't bring them back. |  | image "animated": 2 frames
+INFO image-frames Flip Image|Horizontal of still: 
+INFO image-frames Flip Image|Horizontal of referenced: 
+INFO 04e-image-frames stack oxt_image_frames rect 360,120,680,320 effective 360,120,680,320 title ""
+SHOT 04e-image-frames.png 360,120,680,320
+STEP image-frames ok
+INFO widget-appearance: the segmented control the IDE made: the systemAppearance light, the card 232,232,231, the screen 244,244,244, wanted 244,244,244
+INFO widget-appearance: a segmented control with its backgroundColor set: the systemAppearance light, the card 232,232,231, the screen 200,120,40, wanted 200,120,40
+INFO 04f-widget-appearance stack oxt_widget_appearance rect 360,160,680,360 effective 360,160,680,360 title ""
+SHOT 04f-widget-appearance.png 360,160,680,360
+STEP widget-appearance ok
+INFO icon-picker: the systemAppearance light, the card 232,232,231, black and light grey pixels 8120,64572
+INFO 04g-icon-picker stack oxt_icon_picker rect 360,160,680,360 effective 360,160,680,360 title ""
+SHOT 04g-icon-picker.png 360,160,680,360
+INFO icon-picker chooser: the systemAppearance light, the IDE's dark false, the card 232,232,231, black and light grey pixels 6389,508
+INFO 04h-icon-chooser-picker stack com.livecode.pi.svgiconfilter rect 360,160,660,494 effective 360,160,660,494 title ""
+SHOT 04h-icon-chooser-picker.png 360,160,660,494
+INFO screen-still: the closed icon chooser at 360,160,660,494, still: true after 600 ms, the same a second later: true
+STEP icon-picker ok
+INFO svg-paths the clipboard: <svg xmlns="http://www.w3.org/2000/svg" width="273" height="54" viewBox="9 8 273 54"> | <path d="M10,10 L110,10 L110,60 L10,60 Z" fill="rgb(255,0,0)" stroke="rgb(0,0,255)" stroke-width="2"/> | <path d="M130,10 L180,60 L130,60 Z" fill="none" stroke="rgb(0,128,0)" stroke-width="1"/> | <path d="M200,10 L280,60" fill="none" stroke="rgb(0,0,0)" stroke-width="1"/> | </svg> | 
+INFO 04g-svg-paths stack oxt_svg_paths rect 360,160,680,360 effective 360,160,680,360 title ""
+SHOT 04g-svg-paths.png 360,160,680,360
+STEP svg-paths ok
+INFO svg-curves the clipboard: <svg xmlns="http://www.w3.org/2000/svg" width="222" height="122" viewBox="9 9 222 122"> | <path d="M110,35 C110,21.19 87.61,10 60,10 C32.39,10 10,21.19 10,35 C10,48.81 32.39,60 60,60 C87.61,60 110,48.81 110,35 Z" fill="rgb(255,0,0)" stroke="rgb(0,0,255)" stroke-width="2"/> | <path d="M215,10 C223.28,10 230,16.72 230,25 L230,45 C230,53.28 223.28,60 215,60 L145,60 C136.72,60 130,53.28 130,45 L130,25 C130,16.72 136.72,10 145,10 Z" fill="none" stroke="rgb(0,128,0)" stroke-width="1"/> | <path d="M95.36,87.32 C85.98,82.63 73.26,80 60,80 C32.39,80 10,91.19 10,105 C10,111.63 15.27,117.99 24.64,122.68" fill="none" stroke="rgb(0,0,0)" stroke-width="1"/> | <path d="M205,126.65 C220.47,122.18 230,113.93 230,105 C230,100.61 227.69,96.3 223.3,92.5 L180,105 Z" fill="rgb(255,200,0)" stroke="rgb(0,0,0)" stroke-width="1"/> | </svg> | 
+INFO 04g-svg-curves stack oxt_svg_curves rect 360,160,680,360 effective 360,160,680,360 title ""
+SHOT 04g-svg-curves.png 360,160,680,360
+STEP svg-curves ok
+INFO svg-menu with nothing selected: (Copy Graphics as SVG Paths
+INFO svg-menu with an image selected: (Copy Graphics as SVG Paths
+INFO svg-menu with a field selected: (Copy Graphics as SVG Paths
+INFO svg-menu with an image and a field selected: (Copy Graphics as SVG Paths
+INFO svg-menu with a graphic selected: Copy Graphics as SVG Paths
+INFO svg-menu with a graphic and an image selected: Copy Graphics as SVG Paths
+INFO svg-menu with a field and a graphic selected: Copy Graphics as SVG Paths
+INFO svg-menu the clipboard: <svg xmlns="http://www.w3.org/2000/svg" width="102" height="52" viewBox="9 9 102 52"> | <path d="M10,10 L110,10 L110,60 L10,60 Z" fill="rgb(255,0,0)" stroke="rgb(0,0,255)" stroke-width="2"/> | </svg> | 
+STEP svg-menu ok
+INFO svg-menu with an SVG image selected: Convert SVG Image to Graphics
+INFO svg-menu with a picture selected: (Convert SVG Image to Graphics
+INFO svg-menu with an SVG image and a picture selected: (Convert SVG Image to Graphics
+INFO svg-menu with nothing selected: (Convert SVG Image to Graphics
+INFO 04g2-svg-import stack oxt_svg_import rect 360,160,680,360 effective 360,160,680,360 title ""
+SHOT 04g2-svg-import.png 360,160,680,360
+INFO svg-import Convert to Graphics made 2 groups
+INFO svg-import graphics against image: mean 0.66 far 0.0043
+INFO 04g3-svg-convert stack oxt_svg_import rect 360,160,680,360 effective 360,160,680,360 title ""
+SHOT 04g3-svg-convert.png 360,160,680,360
+INFO svg-import Object > Convert SVG Image to Graphics selected: group id 1015 of card id 1002 of stack "oxt_svg_import"
+STEP svg-import ok
+INFO scrollbar-orientation as made: bar the Inspector shows horizontal, the engine reads horizontal at 40,92,240,108
+INFO scrollbar-orientation set to Vertical: bar the Inspector shows vertical, the engine reads vertical at 132,0,148,200
+INFO 04h-scrollbar-orientation stack oxt_scrollbar_orientation rect 360,160,680,360 effective 360,160,680,360 title ""
+SHOT 04h-scrollbar-orientation.png 360,160,680,360
+INFO scrollbar-orientation set to Vertical again: bar the Inspector shows vertical, the engine reads vertical at 132,0,148,200
+INFO scrollbar-orientation set back to Horizontal: bar the Inspector shows horizontal, the engine reads horizontal at 40,92,240,108
+INFO scrollbar-orientation square, as made: square the Inspector shows vertical, the engine reads vertical at 260,40,300,80
+INFO scrollbar-orientation square, set to Horizontal: square the Inspector shows horizontal, the engine reads horizontal at 260,40,301,80
+STEP scrollbar-orientation ok
+INFO revPropertyInspector 1 header: 9 section tabs
+INFO revPropertyInspector 1 section Basic
+INFO 05-inspector-button-1-basic stack revPropertyInspector 1 rect 125,128,398,521 effective 125,128,398,521 title "button "Push" (id 1003)"
+SHOT 05-inspector-button-1-basic.png 125,128,398,521
+INFO revPropertyInspector 1 section Icons
+INFO 05-inspector-button-2-icons stack revPropertyInspector 1 rect 125,128,398,455 effective 125,128,398,455 title "button "Push" (id 1003)"
+INFO 05-inspector-button-2-icons: the screen was locked
+SHOT 05-inspector-button-2-icons.png 125,128,398,455
+INFO revPropertyInspector 1 section Colors
+INFO 05-inspector-button-3-colors stack revPropertyInspector 1 rect 125,128,466,497 effective 125,128,466,497 title "button "Push" (id 1003)"
+INFO 05-inspector-button-3-colors: the screen was locked
+SHOT 05-inspector-button-3-colors.png 125,128,466,497
+INFO revPropertyInspector 1 section Text
+INFO 05-inspector-button-4-text stack revPropertyInspector 1 rect 125,128,466,301 effective 125,128,466,301 title "button "Push" (id 1003)"
+INFO 05-inspector-button-4-text: the screen was locked
+SHOT 05-inspector-button-4-text.png 125,128,466,301
+INFO inspector inherited textFont: "Sans" textColor  italic true backgroundColor "" effective 232,232,231
+INFO inspector inherited textSize: "13" textColor 100,100,100 italic true backgroundColor "" effective 255,255,255
+INFO revPropertyInspector 1 section Position
+INFO 05-inspector-button-5-position stack revPropertyInspector 1 rect 125,128,466,455 effective 125,128,466,455 title "button "Push" (id 1003)"
+INFO 05-inspector-button-5-position: the screen was locked
+SHOT 05-inspector-button-5-position.png 125,128,466,455
+INFO revPropertyInspector 1 section Effects
+INFO 05-inspector-button-6-effects stack revPropertyInspector 1 rect 125,128,466,301 effective 125,128,466,301 title "button "Push" (id 1003)"
+INFO 05-inspector-button-6-effects: the screen was locked
+SHOT 05-inspector-button-6-effects.png 125,128,466,301
+INFO revPropertyInspector 1 section Custom
+INFO 05-inspector-button-7-custom stack revPropertyInspector 1 rect 125,128,466,532 effective 125,128,466,532 title "button "Push" (id 1003)"
+INFO 05-inspector-button-7-custom: the screen was locked
+SHOT 05-inspector-button-7-custom.png 125,128,466,532
+INFO revPropertyInspector 1 section Advanced
+INFO 05-inspector-button-8-advanced stack revPropertyInspector 1 rect 125,128,466,272 effective 125,128,466,272 title "button "Push" (id 1003)"
+INFO 05-inspector-button-8-advanced: the screen was locked
+SHOT 05-inspector-button-8-advanced.png 125,128,466,272
+INFO revPropertyInspector 1 section Text
+INFO inspector inherited values on the window colour 40,40,40
+INFO inspector inherited textFont: "Sans" textColor  italic true backgroundColor "" effective 40,40,40
+INFO inspector inherited textSize: "13" textColor 100,100,100 italic true backgroundColor "" effective 40,40,40
+STEP inspector ok
+INFO click a button: the screen was locked
+INFO revPropertyInspector 1 header: 9 section tabs
+INFO inspector-tabs header 0,0,341,21 of revPropertyInspector 1 at 125,128,466,521; 9 tabs, icons true
+INFO inspector-tabs clicked Custom at 161,140: shows Custom
+INFO inspector-tabs clicked Colors at 182,140: shows Colors
+INFO inspector-tabs clicked Effects at 203,140: shows Effects
+INFO inspector-tabs clicked Icons at 224,140: shows Icons
+INFO 05-inspector-tabs stack revPropertyInspector 1 rect 125,128,466,455 effective 125,128,466,455 title "button "Push" (id 1003)"
+SHOT 05-inspector-tabs.png 125,128,466,455
+STEP inspector-tabs ok
+INFO revPropertyInspector 1 section Text
+INFO 06-inspector-field-text stack revPropertyInspector 1 rect 125,128,466,349 effective 125,128,466,349 title "field "Text" (id 1009)"
+INFO 06-inspector-field-text: the screen was locked
+SHOT 06-inspector-field-text.png 125,128,466,349
+STEP inspector-text ok
+INFO inspector-scrollbar the list field opened with 13 in the look Appearance Manager
+INFO revPropertyInspector 1 section Basic
+INFO inspector-scrollbar menu 12 | Standard
+INFO inspector-scrollbar 12: 12 (shown 12)
+INFO inspector-scrollbar Standard from 12: 13 (shown 13)
+INFO inspector-scrollbar Standard from 16: 13 (shown 13)
+INFO inspector-scrollbar Standard from 20: 13 (shown 13)
+INFO 06b-inspector-field-scrollbar stack revPropertyInspector 1 rect 125,128,466,681 effective 125,128,466,681 title "field "List" (id 1010)"
+SHOT 06b-inspector-field-scrollbar.png 125,128,466,681
+INFO revPropertyInspector 1 section Basic
+INFO inspector-scrollbar 12, no scrollbar: 12 (shown 12)
+INFO inspector-scrollbar Standard, no scrollbar: 16 (shown 16)
+STEP inspector-scrollbar ok
+INFO revPropertyInspector 1 section Basic
+INFO inspector-image-id the row shows "1017" for the image's ID 1017; an icon chooser: false
+INFO 06c-inspector-image-id stack revPropertyInspector 1 rect 125,128,466,619 effective 125,128,466,619 title "image "Picture" (id 1017)"
+SHOT 06c-inspector-image-id.png 125,128,466,619
+STEP inspector-image-id ok
+INFO revPropertyInspector 1 section Icons
+INFO inspector-gravity menu "Default | left | top | right | bottom | topLeft | topRight | bottomLeft | bottomRight | center | resize" showing "Default" for the empty iconGravity
+INFO 06d-inspector-button-gravity stack revPropertyInspector 1 rect 125,128,466,455 effective 125,128,466,455 title "button "Push" (id 1003)"
+INFO 06d-inspector-button-gravity: the screen was locked
+SHOT 06d-inspector-button-gravity.png 125,128,466,455
+INFO inspector-gravity topLeft: iconGravity "topLeft" (shown "topLeft")
+INFO inspector-gravity Default: iconGravity "" (shown "Default")
+INFO revPropertyInspector 1 section Icons
+INFO inspector-gravity two buttons, left and top: showing ""
+STEP inspector-gravity ok
+INFO inspector-hypercard button: card button id 1003 of card id 1002 of stack "OXT Tour HyperCard"
+INFO inspector-hypercard card button id 1003 menu "Edit Script | (Edit Behavior Script | Property Inspector | - | (Cut | (Copy | - | (Send Message | - | Show In Project Browser | - | (Clear"
+INFO inspector-hypercard field: card field id 1004 of card id 1002 of stack "OXT Tour HyperCard"
+INFO inspector-hypercard card field id 1004 menu "Edit Script | (Edit Behavior Script | Property Inspector | - | (Cut | (Copy | (Paste Text | - | !nLock Text | !cCan Receive Keyboard Focus | - | (Send Message"
+INFO inspector-hypercard image: card image id 1005 of card id 1002 of stack "OXT Tour HyperCard"
+INFO inspector-hypercard card image id 1005 menu "Edit Script | (Edit Behavior Script | Property Inspector | - | (Cut | (Copy | - | Launch Editor | !nMagnify | - | !nLock Location | Make Original Size"
+INFO inspector-hypercard image: bkgnd image id 1006 of group id 1008 of card id 1002 of stack "OXT Tour HyperCard"
+INFO inspector-hypercard bkgnd image id 1006 menu "Edit Script | (Edit Behavior Script | Property Inspector | - | (Cut | (Copy | - | Launch Editor | !nMagnify | - | !nLock Location | Make Original Size"
+INFO inspector-hypercard field: bkgnd field id 1007 of group id 1008 of card id 1002 of stack "OXT Tour HyperCard"
+INFO inspector-hypercard bkgnd field id 1007 menu "Edit Script | (Edit Behavior Script | Property Inspector | - | (Cut | (Copy | (Paste Text | - | !nLock Text | !cCan Receive Keyboard Focus | - | (Send Message"
+INFO inspector-hypercard group: group id 1008 of card id 1002 of stack "OXT Tour HyperCard"
+INFO inspector-hypercard card: card id 1002 of stack "OXT Tour HyperCard"
+INFO inspector-hypercard stack: stack "OXT Tour HyperCard"
+INFO revPropertyInspector 1 section Icons
+INFO 06e-inspector-hypercard-button stack revPropertyInspector 1 rect 125,128,466,455 effective 125,128,466,455 title "card button "B" (id 1003)"
+INFO 06e-inspector-hypercard-button: the screen was locked
+SHOT 06e-inspector-hypercard-button.png 125,128,466,455
+STEP inspector-hypercard ok
+INFO 06f-hypercard-disk-image-list stack revHyperCardImageChooser rect 180,120,740,540 effective 180,120,740,540 title "Import a HyperCard Stack"
+SHOT 06f-hypercard-disk-image-list.png 180,120,740,540
+INFO hypercard-disk-image list: mode 5 loc 460,330 screenLoc 720,450 picked line 1 title "Import a HyperCard Stack"
+INFO hypercard-disk-image stacks: Old Disk:Stacks:Synthetic Stack | Old Disk:Stacks:More:Lost Type
+INFO hypercard-disk-image imported "Old Disk:Stacks:Synthetic Stack", result ""
+INFO hypercard-disk-image: the dynamicPaths of the imported stack true
+INFO hypercard-disk-image: the snapshot of the imported stack
+INFO 06g-hypercard-disk-image-stack stack Synthetic Stack rect 125,96,637,438 effective 125,96,637,438 title ""
+SHOT 06g-hypercard-disk-image-stack.png 125,96,637,438
+INFO hypercard-disk-image: the imported stack deleted
+STEP hypercard-disk-image ok
+INFO edit-image-numbers card image id 1003 of card id 1002 of stack "OXT Tour Edit Image" number 1 and bkgnd image id 1004 of group id 1005 of card id 1002 of stack "OXT Tour Edit Image" number 1
