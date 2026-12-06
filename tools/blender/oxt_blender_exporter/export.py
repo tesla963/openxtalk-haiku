@@ -1,15 +1,21 @@
 # Copyright (C) 2026 OpenXTalk-Beyond Haiku Contributors.
 # Licensed under GNU GPL v3.
-"""Headless CLI exporter for Blender 3.3.x (Haiku OS, package blender3):
+"""Headless CLI exporter for Blender 3.3.21 (Haiku OS, package blender3, Python 3.10):
+
+IMPORTANT (Haiku OS): Draco is not installed in Haiku, so the launcher MUST export:
+  export BLENDER_EXTERN_DRACO_LIBRARY_PATH=/nonexistent
 
 Usage (inside Haiku OS):
-  blender -b sample.blend --python export.py
-  blender -b sample.blend --python export.py -- --out /boot/home/proyectos/escena.oxp
+  BLENDER_EXTERN_DRACO_LIBRARY_PATH=/nonexistent \
+    /boot/system/apps/Blender3/Blender -b sample.blend --python export.py
 """
 
 import argparse
 import os
 import sys
+
+# Ensure Draco fallback is set before io_scene_gltf2 is imported/enabled
+os.environ.setdefault("BLENDER_EXTERN_DRACO_LIBRARY_PATH", "/nonexistent")
 
 # Allow running directly via `blender -b sample.blend --python export.py`
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
