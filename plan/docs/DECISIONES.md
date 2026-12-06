@@ -23,6 +23,7 @@
 | **D12** | 2026-12-03 | jorge | **Plugins de terceros (R16)** incluidos en los planos del edificio (Python + Temas en v1, Add-ons C++ `.so` en v1.1, LCB en v2). | `plan/docs/gui/ARQUITECTURA-PLUGINS.md` |
 | **D13** | 2026-12-03 | jorge | **Repositorio único privado:** `tesla963/openxtalk-haiku-base` (`main` = árbol GUI moderna `mac-*.mm`, `haiku-server-port` = port `53a923d3`, `plan/` = planos, `upstream` = `SethMorrowSoftware/OpenXTalk-Beyond`). El repo viejo `openxtalk-haiku` queda archivado. | `EMPEZAR-AQUI.md`, `plan/docs/PROTOCOLO-REPOSITORIO.md` |
 | **D14** | 2026-12-03 | jorge | **Reparto de trabajo:** Antigravity propone e implementa; Lisa verifica en máquina, aporta y mantiene el plan. Trabajamos sin esperar a Claude. | `plan/AGENTES.md` |
+| **D18** | 2026-12-05 | jorge | **Se retira Claude del plan y entra Grok Build como Implementación B** (agente de Orca, `xai-org/grok-build`). Ver sección `D-2026-12-05`. | `plan/AGENTES.md` |
 | **D15** | 2026-12-03 | jorge | **Backend gráfico `MCPlatform*` entra al MVP (Opción A):** criterio innegociable B2 = programa xTalk de 2 líneas que abre una ventana real de Haiku y escribe «hola». | `plan/docs/EXPEDIENTE-BACKEND-GRAFICO.md`, `BACKEND-GRAFICO-HAIKU.md` |
 | **D16** | 2026-12-03 | jorge | **Sustitución de GENTLE:** eliminar GENTLE 97 (no comercial / GPLv2) reemplazándolo en `lc-compile` por **GNU Bison 3.8.2 + Flex 2.6.4 + C++17 (GPLv3)** (previa prueba de 1 día). | `plan/docs/EXPEDIENTE-LICENCIAS.md`, `PLAN-SUSTITUCION-GENTLE.md` |
 | **D17** | 2026-12-03 | jorge | **Editor de escenas externo en Blender:** no se construye editor de escenas propio (caen Timeline, NodeGraph e Inspector 3D completo). Flujo `Blender → glTF + sidecar .oxp → Haiku`. | `plan/docs/PIPELINE-BLENDER-OXP.md` |
@@ -77,3 +78,27 @@ editor de escenas propio ni como plugin ni como módulo.
 2. **Módulo de primera parte** — empaquetado con el producto, de confianza, misma API pública.
 
 Ambos usan la misma API de extensión; la diferencia es el nivel de confianza y de permisos.
+
+
+## D-2026-12-05 · Sale Claude, entra Grok Build como Implementación B
+
+**Decisión (jorge):** se retira **Claude** del plan de agentes —figuraba como «Implementación B, aún no incorporado» y nunca llegó a operar— y en su lugar entra **Grok Build** (`xai-org/grok-build`, Apache-2.0, Rust, 28.132 ★), ejecutado como agente dentro de **Orca**.
+
+**Razones, con la evidencia que había sobre la mesa (sesión del 2026-12-05, 19:35):**
+
+| Benchmark (Vals AI, harness uniforme, 2026-12-02) | Resultado |
+|---|---|
+| SWE-bench Verified — Claude Opus 5 | 97,00 % · US$1,29/tarea |
+| SWE-bench Verified — Grok 4.6 | 95,60 % · US$0,78/tarea |
+| Terminal-Bench 4.0 — Claude Fable 5.2 / Opus 5.5 | **65,15 %** · US$12–14/tarea |
+| Terminal-Bench 4.0 — Grok 4.7 | **28,79 %** · US$18,01/tarea |
+
+La decisión **no** se apoya en que Grok sea mejor modelo: en tareas de terminal encadenadas es la mitad y cuesta más por tarea. Se apoya en el **harness**: skills en `SKILL.md` (formato portable, el mismo de Hermes), plugins, hooks `PreToolUse`/`PostToolUse`, subagentes, checkpoints y ACP; Orca lo trata como chat estructurado, y la suscripción (Plus US$8 / Premium US$30) convierte el costo marginal en fijo dentro de la cuota.
+
+**Consecuencias:**
+
+- **Grok no es el implementador principal de tareas largas.** Su sitio: explorar un árbol de 1.534 `.cpp`, mapear `MCPlatform*`, revisar diffs, generar documentación y planos, y atacar tareas cortas y bien acotadas. La implementación profunda sigue en Antigravity.
+- **Credencial medible:** `XAI_API_KEY` para workers en paralelo y modo headless; `grok login` (bolsillo semanal) solo para uso interactivo, porque no permite atribuir costo.
+- **Contexto obligatorio:** Grok recibe `AGENTES.md`, `ESTADO.md`, `DECISIONES.md` y la skill del proyecto antes de escribir una línea. No conoce Haiku ni xTalk.
+- **Verificación intacta:** todo diff de Grok lo revisa Lisa y se prueba en la máquina Haiku; su autoinforme no es prueba.
+- **No se toca el producto:** el *xTalk MCP Bridge* que permite a Claude trabajar sobre stacks sigue siendo una función del IDE para usuarios; esta decisión solo cambia el **equipo de agentes del plan**, no la funcionalidad del producto.

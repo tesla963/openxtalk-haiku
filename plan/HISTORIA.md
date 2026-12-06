@@ -105,3 +105,14 @@ prueba:  <?lc put 6*7 ?>   →   42   (EXIT=0)
 Se detectó que los planos describían **un editor de escenas**, no el IDE de OpenXTalk: `CONTRATOS-IDE-MOTOR.md` no mencionaba ni una vez la capa gráfica del motor (`MCPlatform`, `MCScreenDC`, `server-community`). Sin **backend gráfico de Haiku**, un programa de OpenXTalk no puede abrir una ventana. Queda registrado como la pieza que debe entrar al alcance antes de construir.
 
 Y este repositorio existe por otra omisión nuestra: **no propusimos a tiempo versionar el proyecto**. El dueño tuvo que pedirlo.
+
+---
+
+## 2026-12-05 · Cambio de equipo: sale Claude, entra Grok Build
+
+| Hecho | Evidencia |
+|---|---|
+| jorge retira a **Claude** del plan de agentes: figuraba como «Implementación B, aún no incorporado» y nunca operó | `plan/AGENTES.md` (antes del cambio) |
+| Entra **Grok Build** (`xai-org/grok-build`, Apache-2.0, 28.132 ★) como agente de **Orca**, no como implementador principal | `plan/AGENTES.md`, `plan/docs/DECISIONES.md` D18 |
+| La decisión se apoya en el **harness** (skills `SKILL.md`, hooks, subagentes, checkpoints, ACP), no en el benchmark | sesión del 2026-12-05 19:35; Terminal-Bench 4.0: Grok 4.7 28,79 % vs Claude 65,15 % |
+| Se conserva el *xTalk MCP Bridge* del producto, que sí permite a Claude trabajar sobre stacks | `ide/Extensions/org.openxtalk.plugin.mcpbridge/` sin cambios |

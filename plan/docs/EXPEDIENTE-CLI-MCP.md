@@ -5,7 +5,7 @@
 
 ## 1. Objetivo
 
-Que un agente (Hermes, Claude o Antigravity) pueda **hacer programas para Haiku** con OpenXTalk-Beyond **sin tocar el ratón**: crear, editar, ejecutar, comprobar y empaquetar, todo por comandos y por herramientas MCP.
+Que un agente (Hermes, Antigravity o Grok Build) pueda **hacer programas para Haiku** con OpenXTalk-Beyond **sin tocar el ratón**: crear, editar, ejecutar, comprobar y empaquetar, todo por comandos y por herramientas MCP.
 
 ## 2. Punto de partida (verificado, no supongas otro)
 

@@ -7,7 +7,14 @@
 | **Dirección** | jorge (dueño del proyecto) | decide alcance, aprueba, corrige el rumbo | no programa |
 | **Organización y verificación** | **Lisa** (Hermes Agent) | convierte los pedidos en expedientes, mide en la máquina, verifica lo entregado, aporta lo que falta, mantiene el plan y este repositorio | **no implementa por su cuenta** |
 | **Implementación A** | **Antigravity** (Gemini, vía Herdr) | escribe propuestas, planos y código; resuelve los muros | no decide alcance ni hace push a `main` |
-| **Implementación B** | **Claude** (aún no incorporado) | segunda propuesta independiente y crítica cruzada | no escribe en el repo sin expediente |
+| **Implementación B** | **Grok Build** (xAI, vía Orca; desde 2026-12-05) | segunda propuesta independiente y crítica cruzada; exploración de C++ y revisión de diffs | no escribe en el repo sin expediente; no hace push a `main` |
+
+**Cómo entra Grok Build (2026-12-05).** Se retiró **Claude** de este plan: nunca llegó a incorporarse y no aportaba una segunda vía real. En su lugar se integra el harness `xai-org/grok-build` (Apache-2.0, Rust) como agente de Orca, con estas reglas:
+
+1. **Credencial:** `XAI_API_KEY` (factura por token y es medible) para workers en paralelo; `grok login` usa el bolsillo semanal de la suscripción y no se puede medir — sirve para uso interactivo, no para orquestación.
+2. **Contexto obligatorio:** antes de tocar código recibe `AGENTES.md`, `ESTADO.md`, `DECISIONES.md` y la skill del proyecto. Grok no conoce Haiku ni xTalk; sin contexto supone APIs POSIX y "moderniza" el IDE.
+3. **Skills portables:** sus skills se escriben en `SKILL.md`, el mismo formato de Hermes, así que el conocimiento del proyecto no queda cautivo de un proveedor.
+4. **Revisión:** todo diff de Grok lo verifica Lisa en la máquina Haiku; su autoinforme no se acepta como prueba.
 
 ## 2 · El ciclo de trabajo
 

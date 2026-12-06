@@ -33,7 +33,7 @@ Antes de poner el primer ladrillo, el plano tiene que estar escrito y a la vista
 |---|---|
 | `README.md` | este documento: qué es el proyecto y cómo leer el repositorio |
 | `ESTADO.md` | estado actual: qué está hecho, qué está probado, qué no, y qué sigue |
-| `AGENTES.md` | quién hace qué y con qué reglas (jorge, Lisa, Antigravity, Claude) |
+| `AGENTES.md` | quién hace qué y con qué reglas (jorge, Lisa, Antigravity, Grok Build) |
 | `HISTORIA.md` | cronología de lo hecho, con fechas y evidencia |
 | `docs/` | documentos de trabajo del proyecto (`ENTORNO.md`, `DECISIONES.md`, `PROTOCOLO-REPOSITORIO.md`, propuesta, spec, build, CLI/MCP, Python, sonda Bullet) |
 | `docs/gui/` | **la mesa de planificación de la GUI**: índice, briefs, MVP, manual de funcionalidad, contratos, plugins, entorno Genio, lecciones |
