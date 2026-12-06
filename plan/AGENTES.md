@@ -18,6 +18,8 @@
 5. **Alcance, no negociable:** revisión cruzada de diffs, pruebas unitarias aisladas, tooling Python/CLI (`oxt-cli`, validador `.oxp`, exportador Blender) y exploración dirigida de C++. **Prohibido** asignarle loops largos de compilación/enlace en la VM (es el perfil donde rinde 28,79 % en Terminal-Bench 4.0 y donde quema cuota dejando parches a medio compilar).
 6. **Aislamiento:** clon propio (`~/.hermes/work/oxt-base-grok`), ramas con prefijo `grok/*`, jamás `main`; hooks `PreToolUse` bloqueando `push` a `main` y edición fuera de su ownership.
 
+Detalle operativo, repositorios elegidos y descartados: **`docs/GROK-BUILD-Y-REPOS.md`**.
+
 ## 2 · El ciclo de trabajo
 
 ```
