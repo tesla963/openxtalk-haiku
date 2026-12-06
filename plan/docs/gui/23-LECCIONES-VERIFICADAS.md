@@ -42,6 +42,10 @@
 
 **Condiciones que se aceptan:** abrir en Genio **solo** la carpeta del IDE (no el árbol de build del motor) y **no usar cabeceras privadas** de Haiku, aunque la plantilla las incluya.
 
+**Licencia — verificada el 2026-12-05, sin duda:** Genio es **MIT**. Su `License.md` dice literalmente *«Permission is hereby granted, free of charge, to any person obtaining a copy of this software… without restriction»*, con copyright de Nexus6, A. Anzani, S. Ceccherini y del editor Ideam. GitHub la etiqueta «Other» solo porque el archivo se llama `License.md` y no `LICENSE`; **no hay cláusula limitante**.
+
+Y el punto que importa: **el IDE no licencia el código que escribes**. La licencia del editor cubre el editor, no tus archivos; lo único que arrastra licencia es lo que **copias** de él (plantillas, ejemplos), y las plantillas de Genio también son MIT. Las dos licencias que sí limitaron en este proyecto fueron otras: **GENTLE** (no comercial, sustituido por Bison + Flex, D16) y **yab** (Artistic: se lee como modelo y no se copia).
+
 ## 4 · Widgets de Haiku — lo que existe y lo que no
 
 | Existe | No existe |
